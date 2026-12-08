@@ -1,0 +1,1635 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tabung Emas</title>
+<meta name="description" content="Simpan emas setiap bulan. Peringatan, matlamat dan rekod untung untuk penyimpan Akaun Emas GAP.">
+<meta name="theme-color" content="#4B0F19">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tabung Emas">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: one phone-width column (max 480px) on a deep maroon ground; cream cards with gold-leaf headers; a fixed tab bar at the bottom; bottom sheets for forms. One committed look in every theme. */
+:root{
+  --ground:#4B0F19;
+  --ground-hi:#661826;
+  --card:#FFFBF2;
+  --field:#FFFFFF;
+  --tile:#F8EDD3;
+  --tile-line:#EBD9AE;
+  --line:#EDE2CC;
+  --track:#F1EBDF;
+  --gold:#C9A24A;
+  --gold-hi:#F2DC98;
+  --gold-lo:#D4AA52;
+  --wine:#8C1B29;
+  --wine-hi:#A3232F;
+  --wine-lo:#5F0F1A;
+  --ink:#2A1913;
+  --ink-2:#5B4639;
+  --muted:#857262;
+  --on-ground:#FCF1DC;
+  --on-ground-2:#DDBFA9;
+  --on-wine:#FFF6E6;
+  --up:#2D7A4C;
+  --up-bg:#E2F1E6;
+  --warn:#8A5A00;
+  --warn-bg:#FBEBC8;
+  --down:#B0281F;
+  --down-bg:#F8E1DE;
+  --s-nilai:#B07E1E;
+  --s-modal:#9E3341;
+  --focus:#E0B850;
+  --scrim:rgba(28,5,9,.62);
+  --sun:#FFF9EC;
+  --sun-2:#FBE7B5;
+  --sun-3:#FDF0D3;
+  --gold-deep:#94650E;
+  --glow:rgba(201,162,74,.38);
+  --shadow:rgba(20,2,6,.45);
+  --f-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --f-body:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --r-card:22px;
+  --r-tile:14px;
+  --nav-h:66px;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{background:var(--ground)}
+body{
+  background-color:var(--ground);
+  background-image:repeating-linear-gradient(135deg, rgba(255,255,255,.025) 0 2px, transparent 2px 24px);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:15px;
+  line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:0;
+  -webkit-font-smoothing:antialiased;
+}
+body.locked{overflow:hidden}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+button,input,select{font-family:inherit}
+.app{max-width:480px; margin:0 auto; padding-top:20px; padding-bottom:calc(var(--nav-h) + 32px + env(safe-area-inset-bottom, 0px)); display:flex; flex-direction:column; gap:16px}
+.app.no-nav{padding-bottom:calc(32px + env(safe-area-inset-bottom, 0px))}
+.num{font-variant-numeric:tabular-nums lining-nums}
+
+/* ground text */
+.hello h1,.pagehead h1{font-family:var(--f-display); font-weight:700; color:var(--on-ground); font-size:30px; line-height:1.15; letter-spacing:-.01em; text-wrap:balance}
+.hello p,.pagehead p{color:var(--on-ground-2); font-size:15px; margin-top:6px}
+.linkbtn{background:none; border:0; padding:0; color:var(--on-ground); font:inherit; font-weight:600; text-decoration:underline; text-decoration-style:dotted; text-underline-offset:3px; cursor:pointer}
+.stale{display:inline-block; margin-top:4px; font-size:12px; color:var(--gold-hi); border:1px solid rgba(242,220,152,.4); border-radius:999px; padding:1px 8px}
+
+.demo-bar{display:flex; align-items:center; justify-content:space-between; gap:10px; border:1px dashed var(--gold-hi); color:var(--gold-hi); border-radius:14px; padding:8px 8px 8px 14px; font-size:13px; font-weight:600}
+.demo-bar button{background:var(--gold-hi); color:var(--wine-lo); border:0; border-radius:10px; padding:7px 12px; font-weight:800; font-size:13px; cursor:pointer}
+
+/* cards */
+.card{background:var(--card); border-radius:var(--r-card); box-shadow:0 14px 32px -14px var(--shadow); overflow:hidden}
+.card-body{padding:20px; display:flex; flex-direction:column; gap:14px}
+.leaf{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo)); color:var(--wine-lo); text-align:center; font-weight:800; font-style:italic; text-transform:uppercase; letter-spacing:.03em; font-size:14px; line-height:1.4; padding:14px 18px; text-wrap:balance}
+.h2{font-family:var(--f-display); font-weight:700; font-size:22px; line-height:1.2; color:var(--ink)}
+.eyebrow{font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-2)}
+.muted{color:var(--muted)}
+.fine{font-size:13px; color:var(--muted)}
+
+/* buttons */
+.btn{font:700 15px/1.2 var(--f-body); border:0; border-radius:14px; padding:13px 18px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; text-align:center; min-height:46px}
+.btn svg{width:18px; height:18px; flex:none}
+.btn-wine{background:linear-gradient(180deg,var(--wine-hi),var(--wine-lo)); color:var(--gold-hi); box-shadow:0 8px 16px -8px var(--wine-lo)}
+.btn-gold{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo)); color:var(--wine-lo); box-shadow:0 8px 18px -10px var(--shadow)}
+.btn-ghost{background:var(--tile); color:var(--ink); border:1px solid var(--tile-line)}
+.btn-line{background:transparent; color:var(--wine); border:1.5px solid var(--line)}
+.btn-onground{background:transparent; color:var(--on-ground); border:1.5px solid rgba(252,241,220,.35)}
+.btn-danger{background:var(--down); color:var(--on-wine)}
+.btn-text{background:none; border:0; color:var(--down); font-weight:700; padding:10px; cursor:pointer; font-size:14px}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.45; cursor:not-allowed}
+.btn-row{display:flex; gap:10px; flex-wrap:wrap}
+.btn-row .btn{flex:1 1 140px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,label:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+
+/* reminder banner */
+.remind{background:linear-gradient(180deg,#FBF0CD,#ECD086); border-radius:20px; padding:16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; box-shadow:0 14px 32px -16px var(--shadow)}
+.remind .bell{width:46px; height:46px; border-radius:50%; background:var(--card); display:grid; place-items:center; flex:none; color:var(--gold-lo)}
+.remind .bell svg{width:24px; height:24px}
+.remind .txt{flex:1 1 140px; min-width:0}
+.remind .txt b{display:block; font-size:16px; line-height:1.3; color:var(--ink)}
+.remind .txt span{display:block; font-size:13px; color:var(--ink-2); margin-top:2px}
+.remind .btn{flex:none; padding:11px 14px; min-height:44px}
+.remind.quiet{background:var(--card)}
+.remind.quiet .bell{background:var(--tile)}
+.remind.done .bell{background:var(--up-bg); color:var(--up)}
+
+/* totals */
+.big{font-family:var(--f-display); font-weight:700; font-size:clamp(46px, 15vw, 62px); line-height:1; text-align:center; letter-spacing:-.02em; font-variant-numeric:tabular-nums lining-nums; padding-top:6px}
+.big small{font-family:var(--f-body); font-size:20px; font-weight:600; color:var(--ink-2); letter-spacing:0; margin-left:6px}
+.tiles{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.tile{background:var(--tile); border:1px solid var(--tile-line); border-radius:var(--r-tile); padding:12px 14px; min-width:0}
+.tile .k{font-size:13px; color:var(--ink-2); font-weight:500; line-height:1.3}
+.tile .v{font-size:clamp(16px, 4.6vw, 20px); font-weight:800; letter-spacing:-.015em; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.3; margin-top:4px}
+.tile .v.up{color:var(--up)}
+.tile .s{font-size:12px; color:var(--muted); line-height:1.35; margin-top:2px}
+.worth{background:var(--tile); border:1px solid var(--tile-line); border-radius:16px; padding:16px; text-align:center; display:flex; flex-direction:column; gap:6px}
+.worth .k{font-size:14px; color:var(--ink-2); font-weight:500}
+.worth .v{font-size:clamp(26px, 8.4vw, 32px); font-weight:800; letter-spacing:-.01em; display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; font-variant-numeric:tabular-nums}
+.worth .s{font-size:13px; color:var(--muted)}
+.worth hr{border:0; border-top:1.5px dashed var(--tile-line); margin:6px 0 2px; width:100%}
+.worth .msg{font-size:14px; color:var(--ink-2); font-weight:500; text-wrap:balance}
+.pill{display:inline-flex; align-items:center; gap:4px; padding:4px 10px; border-radius:999px; font-size:13px; font-weight:700; font-variant-numeric:tabular-nums}
+.pill svg{width:12px; height:12px}
+.pill.up{background:var(--up-bg); color:var(--up)}
+.pill.down{background:var(--down-bg); color:var(--down)}
+.gain{font-weight:700; font-size:15px}
+.gain.up{color:var(--up)} .gain.down{color:var(--down)}
+.fact{background:var(--tile); border:1px solid var(--tile-line); border-radius:18px; padding:16px 18px; font-size:14px; color:var(--ink-2); line-height:1.6}
+.fact b{color:var(--ink)}
+
+/* price */
+.pricecard{background:var(--card); border-radius:20px; padding:16px; display:flex; flex-direction:column; gap:12px; box-shadow:0 14px 32px -16px var(--shadow)}
+.pricecard.stale-card{box-shadow:0 0 0 2px var(--gold), 0 14px 32px -16px var(--shadow)}
+.pc-top{display:flex; justify-content:space-between; align-items:center; gap:12px}
+.pc-top > div{min-width:0}
+.pc-top .btn{flex:none}
+.pc-v{font-size:28px; font-weight:800; line-height:1.15; font-variant-numeric:tabular-nums}
+.pc-s{font-size:12px; color:var(--muted)}
+.pc-info{background:var(--warn-bg); border-radius:14px; padding:12px 14px; font-size:14px; color:var(--ink-2); display:flex; flex-direction:column; gap:6px}
+.pc-info b{color:var(--ink)}
+.pc-info ol{padding-left:20px; display:flex; flex-direction:column; gap:4px}
+.pc-h{display:flex; align-items:center; gap:6px; font-weight:800; color:var(--warn)}
+.pc-h svg{width:16px; height:16px}
+.pc-ok{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--up); font-weight:600}
+.pc-ok svg{width:16px; height:16px; flex:none}
+.pc-ok span{flex:1; min-width:0}
+.pc-toggle{background:none; border:0; padding:4px 0; color:var(--wine); font:700 13px var(--f-body); text-decoration:underline; text-underline-offset:3px; cursor:pointer; align-self:flex-start; flex:none}
+
+/* goals */
+.goal-top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px}
+.goal-top .h2{margin-top:2px}
+.chip{display:inline-flex; align-items:center; gap:5px; border-radius:999px; padding:4px 10px; font-size:12px; font-weight:700; white-space:nowrap; flex:none}
+.chip svg{width:13px; height:13px}
+.chip.good{background:var(--up-bg); color:var(--up)}
+.chip.warn{background:var(--warn-bg); color:var(--warn)}
+.chip.idle{background:var(--track); color:var(--ink-2)}
+.goal-num{display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; font-variant-numeric:tabular-nums}
+.goal-num b{font-family:var(--f-display); font-size:30px; line-height:1}
+.goal-num span{color:var(--muted); font-weight:600}
+.goal-num em{margin-left:auto; font-style:normal; font-weight:800; color:var(--wine)}
+.bar{height:12px; background:var(--track); border-radius:999px; overflow:hidden}
+.bar i{display:block; height:100%; background:linear-gradient(90deg,var(--gold-hi),var(--gold)); border-radius:999px; min-width:4px}
+.facts{display:grid; grid-template-columns:1fr; gap:0; border-top:1px solid var(--line)}
+.facts div{display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); font-size:14px}
+.facts dt{color:var(--ink-2)}
+.facts dd{font-weight:700; text-align:right; font-variant-numeric:tabular-nums}
+.badge-main{display:inline-flex; align-items:center; gap:4px; color:var(--wine); font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase}
+.badge-main svg{width:13px; height:13px}
+.promo{display:flex; gap:14px; align-items:center}
+.promo .ic{width:52px; height:52px; border-radius:16px; background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo)); display:grid; place-items:center; color:var(--wine-lo); flex:none}
+.promo .ic svg{width:26px; height:26px}
+.promo p{font-size:14px; color:var(--ink-2)}
+.promo b{display:block; font-size:16px; color:var(--ink)}
+
+/* records */
+.yearhead{display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:14px 20px 10px; border-bottom:1px solid var(--line)}
+.yearhead b{font-family:var(--f-display); font-size:22px}
+.yearhead span{font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; text-align:right}
+.rec{display:grid; grid-template-columns:48px 1fr auto; gap:12px; align-items:center; width:100%; background:none; border:0; border-bottom:1px solid var(--line); padding:12px 20px; text-align:left; cursor:pointer; color:var(--ink); font:inherit}
+.rec:last-child{border-bottom:0}
+.rec:hover{background:var(--tile)}
+.rec .d{display:flex; flex-direction:column; align-items:center; background:var(--tile); border-radius:12px; padding:6px 0; line-height:1.1}
+.rec .d b{font-size:18px; font-weight:800}
+.rec .d small{font-size:11px; color:var(--ink-2); font-weight:600}
+.rec .mid{min-width:0}
+.rec .mid b{display:block; font-weight:700; font-variant-numeric:tabular-nums}
+.rec .mid small{display:block; color:var(--muted); font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.rec .g{font-weight:800; color:var(--up); font-variant-numeric:tabular-nums; white-space:nowrap}
+.rec .g.out{color:var(--wine)}
+.rec.sale .d{background:var(--down-bg)}
+.salebox{background:var(--tile); border:1px solid var(--tile-line); border-radius:14px; padding:12px 14px; font-size:14px; color:var(--ink-2); display:flex; flex-direction:column; gap:4px; font-variant-numeric:tabular-nums}
+.salebox .up{color:var(--up)} .salebox .down{color:var(--down)}
+.worth .s b.up{color:var(--up)} .worth .s b.down{color:var(--down)}
+.btn-onsoft{background:var(--card)}
+.sumrow{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+.sumrow div{min-width:0}
+.sumrow small{display:block; font-size:12px; color:var(--muted)}
+.sumrow b{font-size:17px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+
+/* empty */
+.empty{text-align:center; padding:28px 22px; display:flex; flex-direction:column; align-items:center; gap:10px}
+.empty svg.ill{width:120px; height:auto}
+.empty b{font-size:17px}
+.empty p{font-size:14px; color:var(--ink-2); max-width:34ch}
+
+/* forms */
+.field{display:flex; flex-direction:column; gap:6px; min-width:0}
+.field label{font-size:13px; font-weight:600; color:var(--ink-2)}
+input[type=text],input[type=date],input:not([type]),select{font:600 17px/1.3 var(--f-body); color:var(--ink); background:var(--field); border:1.5px solid var(--line); border-radius:14px; padding:12px 14px; width:100%; min-width:0; min-height:50px; appearance:none; -webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--ink-2) 50%),linear-gradient(135deg,var(--ink-2) 50%,transparent 50%); background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%; background-size:6px 6px; background-repeat:no-repeat; padding-right:36px}
+input[type=date]{display:block}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.hint{font-size:12px; color:var(--muted)}
+input[type=text].bigin{font-size:24px; font-weight:800}
+.err{color:var(--down); font-size:14px; font-weight:600; min-height:0}
+.err:empty{display:none}
+.seg{display:grid; grid-template-columns:1fr 1fr; background:var(--track); border-radius:14px; padding:4px; gap:4px}
+.seg button{border:0; background:none; border-radius:11px; padding:10px; font-weight:700; font-size:14px; color:var(--ink-2); cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--field); color:var(--wine); box-shadow:0 2px 6px -2px var(--shadow)}
+.seg4{grid-template-columns:repeat(4,1fr)}
+.confirm{background:var(--down-bg); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:10px}
+.confirm p{font-weight:600; color:var(--ink)}
+.set-row{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--line)}
+.set-row > div{min-width:0}
+.set-row b{display:block; font-size:15px}
+.set-row small{display:block; font-size:13px; color:var(--muted)}
+.set-row .btn{flex:none; min-height:40px; padding:9px 14px; font-size:14px}
+textarea{width:100%; min-height:120px; font:500 12px/1.4 ui-monospace,Menlo,monospace; border:1.5px solid var(--line); border-radius:12px; padding:10px; color:var(--ink); background:var(--field)}
+
+/* reminder settings */
+.inner{background:var(--field); border:1px solid var(--line); border-radius:18px; padding:18px; display:flex; flex-direction:column; gap:14px}
+.inner-t{font-size:18px; font-weight:700}
+.inner-s{color:var(--wine); font-weight:700; margin-top:-10px; padding-bottom:12px; border-bottom:1.5px dashed var(--line)}
+.opt{display:flex; gap:12px; align-items:flex-start}
+.opt-i{width:40px; height:40px; border-radius:12px; background:var(--tile); display:grid; place-items:center; color:var(--wine); flex:none}
+.opt-i svg{width:22px; height:22px}
+.opt-t{display:block; font-size:16px; font-weight:700}
+.opt p,.opt ol{font-size:14px; color:var(--ink-2)}
+.opt ol{padding-left:18px; margin-top:4px; display:flex; flex-direction:column; gap:2px}
+
+/* calculator */
+.calc{display:flex; flex-direction:column; gap:16px}
+.calc-title{font-family:var(--f-display); font-weight:700; font-size:28px; line-height:1.15; padding-right:48px; text-wrap:balance}
+.calc-sub{color:var(--muted); font-size:17px; margin-top:-8px}
+.pricebox{background:var(--tile); border-radius:18px; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:16px}
+.pricebox b{font-size:22px; font-weight:800; font-variant-numeric:tabular-nums}
+.presets{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.preset{background:var(--field); border:1.5px solid var(--line); border-radius:16px; padding:12px 14px; text-align:left; cursor:pointer; font:500 15px/1.3 var(--f-body); color:var(--ink); display:flex; flex-direction:column; gap:2px; min-width:0}
+.preset b{color:var(--wine); font-size:19px; font-weight:800}
+.preset[aria-pressed=true]{background:var(--tile); border-color:var(--gold); box-shadow:inset 0 0 0 1px var(--gold)}
+.tempoh{display:flex; justify-content:space-between; align-items:center}
+.tempoh b{color:var(--wine); font-weight:800; letter-spacing:.06em; text-transform:uppercase}
+input[type=range]{width:100%; accent-color:var(--wine); height:28px; margin:0}
+.result{background:linear-gradient(135deg,var(--wine-hi),var(--wine-lo)); border-radius:22px; padding:20px; color:var(--on-wine); text-align:center; display:flex; flex-direction:column; gap:14px}
+.result .r-title{font-weight:700; font-size:18px; text-wrap:balance}
+.result .r-inner{background:rgba(255,255,255,.1); border-radius:16px; padding:14px}
+.result .r-k{font-size:15px; opacity:.85}
+.result .r-v{font-size:44px; font-weight:800; color:var(--gold-hi); line-height:1.15; font-variant-numeric:tabular-nums}
+.result .r-s{font-size:14px; opacity:.85}
+.yrs{display:flex; flex-direction:column; gap:12px}
+.yrs .row{display:grid; grid-template-columns:70px 1fr 74px; gap:12px; align-items:center; font-size:15px}
+.yrs .row span:first-child{color:var(--ink-2); font-weight:600}
+.yrs .row b{text-align:right; font-variant-numeric:tabular-nums}
+
+/* results */
+.periods{display:grid; grid-template-columns:repeat(4,1fr); gap:4px; background:var(--track); border-radius:14px; padding:4px}
+.periods button{border:0; background:none; border-radius:11px; padding:9px 4px; font-weight:700; font-size:13px; color:var(--ink-2); cursor:pointer}
+.periods button[aria-pressed=true]{background:var(--field); color:var(--wine); box-shadow:0 2px 6px -2px var(--shadow)}
+.hero-gain{text-align:center}
+.hero-gain .k{font-size:14px; color:var(--ink-2)}
+.hero-gain .v{font-family:var(--f-display); font-size:clamp(36px, 11vw, 46px); font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums}
+.hero-gain .v.up{color:var(--up)} .hero-gain .v.down{color:var(--down)}
+.legend{display:flex; gap:16px; flex-wrap:wrap; font-size:13px; color:var(--ink-2)}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.legend svg{width:22px; height:8px}
+.chart{position:relative; width:100%; min-height:170px; touch-action:pan-y}
+.chart svg{display:block; width:100%; height:auto; overflow:visible}
+.chart .grid{stroke:var(--line); stroke-width:1}
+.chart .grid.base{stroke:var(--tile-line)}
+.chart .ax{fill:var(--muted); font-size:11px; font-family:var(--f-body); font-variant-numeric:tabular-nums}
+.chart .lab{fill:var(--ink-2); font-size:12px; font-weight:700; font-family:var(--f-body); paint-order:stroke; stroke:var(--card); stroke-width:4px; stroke-linejoin:round}
+.chart .area{fill:var(--s-nilai); opacity:.12}
+.chart .ln-nilai{fill:none; stroke:var(--s-nilai); stroke-width:2; stroke-linejoin:round; stroke-linecap:round}
+.chart .ln-modal{fill:none; stroke:var(--s-modal); stroke-width:2; stroke-dasharray:5 4; stroke-linejoin:round}
+.chart .dot-nilai{fill:var(--s-nilai); stroke:var(--card); stroke-width:2}
+.chart .dot-modal{fill:var(--s-modal); stroke:var(--card); stroke-width:2}
+.chart .xhair{stroke:var(--ink-2); stroke-width:1; stroke-dasharray:2 3}
+.chart .hit{fill:transparent; cursor:crosshair}
+.readout{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; background:var(--tile); border:1px solid var(--tile-line); border-radius:12px; padding:8px 12px; margin-bottom:6px; font-size:13px; color:var(--ink-2); font-variant-numeric:tabular-nums}
+.readout .ro-m{flex-basis:100%; font-size:14px; color:var(--ink)}
+.readout b{color:var(--ink)}
+.readout .up b{color:var(--up)} .readout .down b{color:var(--down)}
+.readout i{display:inline-block; width:12px; height:3px; border-radius:2px; margin-right:6px; vertical-align:middle}
+.readout i.dash{background:repeating-linear-gradient(90deg,var(--s-modal) 0 4px,transparent 4px 7px)}
+.chart .scrub{display:block; height:32px; margin-top:2px; max-width:100%; accent-color:var(--wine)}
+.tablewrap{overflow-x:auto; margin:0 -20px; padding:0 20px}
+table{border-collapse:collapse; width:100%; font-size:13px; font-variant-numeric:tabular-nums}
+th{font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:700; text-align:right; padding:8px 6px; border-bottom:1.5px solid var(--line); white-space:nowrap}
+td{text-align:right; padding:10px 6px; border-bottom:1px solid var(--line); white-space:nowrap}
+th:first-child,td:first-child{text-align:left; padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+td.up{color:var(--up); font-weight:700} td.down{color:var(--down); font-weight:700}
+
+/* welcome */
+html.bright{background:var(--sun-3)}
+html.bright body{min-height:100vh; min-height:100dvh; background-color:var(--sun); background-image:radial-gradient(90% 38% at 50% 34%, var(--sun-2), transparent 72%), linear-gradient(180deg, var(--sun), var(--sun-3))}
+.welcome{display:flex; flex-direction:column; gap:16px; color:var(--ink); padding-top:6px; text-align:center}
+.welcome .brand{color:var(--wine); justify-content:center; font-size:18px}
+.brand{display:flex; align-items:center; gap:10px; font-family:var(--f-display); font-weight:700; font-size:20px; color:var(--gold-hi)}
+.brand svg{width:34px; height:auto}
+.w-eyebrow{font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); margin-top:6px}
+.welcome h1{font-family:var(--f-display); font-weight:700; font-size:clamp(38px, 11.5vw, 50px); line-height:1.04; letter-spacing:-.02em; color:var(--wine-lo); text-wrap:balance; margin-top:-4px}
+.welcome h1 em{font-style:italic; color:var(--gold-deep)}
+.welcome .lede{color:var(--ink-2); font-size:17px; font-weight:600; max-width:30ch; margin:0 auto; text-wrap:balance}
+.nw{white-space:nowrap}
+.w-note{background:var(--card); border:1.5px solid var(--gold); border-radius:18px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; text-align:left}
+.w-note b{color:var(--wine); font-size:15px}
+.w-note span{color:var(--ink-2); font-size:14px}
+.steps-list{padding-left:20px; display:flex; flex-direction:column; gap:4px; color:var(--ink-2); font-size:15px}
+.steps-list b{color:var(--ink)}
+.move-card{background:linear-gradient(180deg,#FBF0CD,#ECD086); border-radius:20px; padding:16px; display:flex; flex-direction:column; gap:8px; color:var(--ink); text-align:left; box-shadow:0 14px 32px -16px var(--shadow)}
+.move-card > b{font-size:17px; color:var(--wine-lo)}
+.move-card span{font-size:14px; color:var(--ink-2)}
+.move-card ol{padding-left:20px; font-size:14px; display:flex; flex-direction:column; gap:3px}
+.w-link{background:none; border:0; padding:6px; color:var(--wine); font:700 15px var(--f-body); text-decoration:underline; text-underline-offset:3px; cursor:pointer; align-self:center}
+.guide{display:block; width:100%; height:auto; border-radius:18px; border:1px solid var(--line); background:var(--tile)}
+.ingot{display:block; width:min(300px, 80%); height:auto; margin:4px auto 0}
+.welcome .ingot{filter:drop-shadow(0 18px 26px var(--glow))}
+.feat3{list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.feat3 li{background:var(--card); border:1px solid var(--tile-line); border-radius:16px; padding:12px 4px; font-size:12.5px; font-weight:700; line-height:1.3; color:var(--ink); display:flex; flex-direction:column; align-items:center; gap:7px; min-width:0}
+.feat3 .fi{width:36px; height:36px; border-radius:12px; background:var(--tile); color:var(--wine); display:grid; place-items:center}
+.feat3 .fi svg{width:20px; height:20px}
+.welcome .btn-line{background:var(--card); border-color:var(--tile-line)}
+.by{text-align:center; font-size:13px; color:var(--muted)}
+.by b{color:var(--wine); font-weight:700}
+.steps{display:flex; gap:6px; align-items:center}
+.steps i{height:6px; flex:1; border-radius:999px; background:var(--track)}
+.steps i.on{background:var(--gold)}
+.ob-title{font-family:var(--f-display); font-weight:700; font-size:24px; line-height:1.2; text-wrap:balance}
+
+/* nav */
+.nav{position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom, 0px); padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); z-index:20; box-shadow:0 -8px 24px -16px var(--shadow)}
+.nav-in{max-width:480px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr); height:var(--nav-h)}
+.nav button{background:none; border:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; color:var(--muted); font:600 11px/1.1 var(--f-body); cursor:pointer; padding:0}
+.nav button svg{width:24px; height:24px}
+.nav button[aria-current=page]{color:var(--wine)}
+.nav button[aria-current=page] svg{stroke-width:2.2}
+
+/* sheet */
+.scrim{position:fixed; inset:0; background:var(--scrim); z-index:30; display:flex; align-items:flex-end; justify-content:center; padding-top:calc(16px + env(safe-area-inset-top, 0px))}
+.sheet{background:var(--card); width:100%; max-width:520px; max-height:100%; overflow-y:auto; overscroll-behavior:contain; border-radius:26px 26px 0 0; padding:24px max(20px, env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); position:relative; animation:rise .24s ease-out; display:flex; flex-direction:column; gap:16px; outline:none}
+.sheet-x{position:absolute; top:16px; right:max(14px, env(safe-area-inset-right, 0px)); width:42px; height:42px; border-radius:50%; border:0; background:var(--track); color:var(--ink-2); display:grid; place-items:center; cursor:pointer}
+.sheet-x svg{width:20px; height:20px}
+.sheet-title{font-family:var(--f-display); font-weight:700; font-size:26px; line-height:1.15; padding-right:52px}
+.sheet-sub{color:var(--muted); font-size:15px; margin-top:-8px}
+.sheet form{display:flex; flex-direction:column; gap:14px}
+@keyframes rise{from{transform:translateY(24px)}to{transform:none}}
+
+.toast{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom, 0px)); background:var(--ink); color:var(--card); padding:10px 16px; border-radius:12px; font-weight:600; font-size:14px; z-index:40; box-shadow:0 10px 24px -10px var(--shadow); max-width:calc(100% - 32px); text-align:center}
+
+@media (max-width:360px){ .row2{grid-template-columns:1fr} .tiles{gap:8px} .tile{padding:10px} .tile .v{font-size:17px} }
+@media (prefers-reduced-motion: reduce){ *{animation:none!important; transition:none!important} }
+</style>
+</head>
+<body>
+
+<div class="app" id="app"></div>
+<nav class="nav" id="nav" aria-label="Menu utama" hidden><div class="nav-in" id="nav-in"></div></nav>
+<div id="sheet" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- constants ---------- */
+const MONTHS=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+const MON=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+const PRESETS=[
+  {key:'haji-muassasah', name:'Haji (Muassasah)', g:50},
+  {key:'haji-pakej', name:'Haji (Pakej)', g:200},
+  {key:'pendidikan', name:'Pendidikan Anak', g:200},
+  {key:'kahwin', name:'Kahwin', g:50},
+  {key:'umrah', name:'Umrah', g:20},
+  {key:'persaraan', name:'Persaraan', g:2000},
+  {key:'kecemasan', name:'Kecemasan', g:100},
+  {key:'rumah', name:'Deposit Rumah', g:100},
+  {key:'kereta', name:'Deposit Kereta', g:10},
+  {key:'lain', name:'Matlamat Lain', g:0}
+];
+const BASE_2015={date:'1 Januari 2015', price:144};
+const DEFAULT_PRICE={value:574, date:'2026-10-29', at:0, src:'default'};
+/* The "Kemas kini harga GAP" scheduled task republishes the next line with the latest Public Gold price, so every saver gets it, signed in or not. Keep it on one line. */
+const PUB_PRICE={"value":545,"date":"2026-12-08","at":1796693972730,"src":"publicgold"};
+const PG_URL='https://publicgold.com.my/';
+/* The app moved to its own site (Dec 2026). On claude.ai the old copy shows a card that helps savers move their data there. */
+const NEW_URL='https://muhammadhafiy1608-dotcom.github.io/tabung-emas/';
+const ON_CLAUDE=/(^|\.)claudeusercontent\.com$/.test(location.hostname);
+let MOVE_TEXT=null;
+const LS_KEY='tabung-emas:v1';
+const VIEWS=['utama','rekod','matlamat','hasil','peringatan'];
+const MENTOR='Cikgu Hafiy & Ms Nisa';
+
+/* ---------- icons ---------- */
+const I={
+  home:'<path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/>',
+  book:'<path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5A2.5 2.5 0 0 1 7.5 18H19v3H7.5A2.5 2.5 0 0 1 5 20.5zM9 7.5h6"/>',
+  target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+  chart:'<path d="M3.5 20h17"/><path d="M5 16l4.5-4.5 3 3L19 8"/><path d="M15 8h4v4"/>',
+  bell:'<path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  phone:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+  star:'<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+  calc:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8 11.5h.01M12 11.5h.01M16 11.5h.01M8 15h.01M12 15h.01M16 15v3M8 18h.01M12 18h.01"/>',
+  up:'<path d="M12 4 21 19H3z"/>',
+  down:'<path d="M12 20 3 5h18z"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  alert:'<path d="M12 4 21.5 20h-19z"/><path d="M12 10v4M12 17h.01"/>',
+  coins:'<ellipse cx="9" cy="7" rx="5.5" ry="2.5"/><path d="M3.5 7v4c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5V7"/><path d="M9.5 16.4c.9 1.2 3.2 2.1 5.5 2.1 3 0 5.5-1.1 5.5-2.5v-4c0-1.2-1.8-2.2-4.3-2.4"/>'
+};
+const ico=(n,cls)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${cls?` class="${cls}"`:''}>${I[n]}</svg>`;
+const icoFill=n=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${I[n]}</svg>`;
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const ymdOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const todayStr=()=>ymdOf(new Date());
+const isDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s);
+const parseD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
+const fmtDate=s=>{const d=parseD(s);return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=(n,dp)=>Number(n).toLocaleString('en-MY',{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const rm=(n,dp=2)=>(n<0?'−':'')+'RM'+num(Math.abs(n),dp);
+const rmP=n=>rm(n,Number.isInteger(n)?0:2);
+const gr=(n,dp=4)=>num(n,dp);
+const gShort=g=>g>=1000?(+(g/1000).toFixed(2))+'kg':(+Number(g).toFixed(2))+'g';
+const pctTxt=n=>(n<0?'−':'+')+num(Math.abs(n),1)+'%';
+const parseNum=s=>{const v=parseFloat(String(s==null?'':s).replace(/,/g,'').replace(/[^0-9.\-]/g,''));return isFinite(v)?v:NaN;};
+const r2=n=>Math.round(n*100)/100;
+const r4=n=>Math.round(n*10000)/10000;
+const newId=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-5);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const firstName=s=>String(s||'').trim().split(/\s+/)[0]||'';
+function timeLabel(t){const [h,m]=t.split(':').map(Number);const per=h<12?'pagi':h<14?'tengah hari':h<19?'petang':'malam';const h12=h%12===0?12:h%12;return `${h12}:${pad(m)} ${per}`;}
+function monthsBetween(a,b){return (b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth())+(b.getDate()>=a.getDate()?0:-1);}
+function addMonths(d,n){const x=new Date(d.getFullYear(),d.getMonth()+n,1);const dim=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();x.setDate(Math.min(d.getDate(),dim));return x;}
+
+/* ---------- state ---------- */
+function blankState(){return {v:1,onboarded:false,name:'',price:{...DEFAULT_PRICE},priceHistory:[],reminder:{day:28,time:'09:00',amount:500},goals:[],mainGoalId:null,records:[],updatedAt:0};}
+const validRecord=r=>r&&isDate(r.date)&&r.rm>=0&&r.grams>0&&r.price>0;
+const validGoal=g=>g&&g.id&&g.grams>0&&g.years>0&&isDate(g.start);
+function normalize(s){
+  const b=blankState();
+  if(!s||typeof s!=='object') return b;
+  const o=Object.assign(b,s);
+  o.reminder=Object.assign(blankState().reminder,s.reminder||{});
+  o.price=(s.price&&s.price.value>0&&isDate(s.price.date))?{value:+s.price.value,date:s.price.date,at:+s.price.at||0,src:s.price.src||'manual'}:{...DEFAULT_PRICE};
+  o.goals=Array.isArray(s.goals)?s.goals.filter(validGoal):[];
+  o.records=Array.isArray(s.records)?s.records.filter(validRecord).map(r=>({...r,kind:r.kind==='awal'||r.kind==='jual'?r.kind:'beli'})):[];
+  o.priceHistory=Array.isArray(s.priceHistory)?s.priceHistory.filter(p=>p&&isDate(p.d)&&p.p>0):[];
+  if(o.mainGoalId&&!o.goals.some(g=>g.id===o.mainGoalId)) o.mainGoalId=o.goals[0]?o.goals[0].id:null;
+  return o;
+}
+function lsGet(){try{const s=localStorage.getItem(LS_KEY);return s?JSON.parse(s):null;}catch(e){return null;}}
+function lsSet(st){try{localStorage.setItem(LS_KEY,JSON.stringify(st));}catch(e){}}
+
+let REAL=normalize(lsGet());
+if(adoptPrice(PUB_PRICE)) lsSet(REAL);
+let S=REAL;
+let DEMO=false;
+let VIEW='utama';
+let SHEET=null;
+let FORM=null;
+let PRICE_FORM=null;
+let PERIOD='all';
+let CONFIRM={};
+let IMPORT_PENDING=null;
+let BACKUP_TEXT=null;
+let PRICE_HELP=false;
+let PASANG_OS=/android/i.test(navigator.userAgent)?'android':'iphone';
+const HASH_SHEETS=['kalkulator','pasang','pindah'];
+let PASTE={text:'',err:'',pending:null};
+const PASANG_ALT={
+  iphone:'Cara pasang di skrin utama, iPhone. 1: Buka link dalam Safari. 2: Tekan ikon Kongsi (atau tekan ⋯ dulu). 3: Pilih Tambah ke Skrin Utama. 4: Namakan Tabung Emas, tekan Tambah. Penting: pasang dulu, baru isi data; sentiasa buka dari ikon; simpan fail sandaran sebulan sekali.',
+  android:'Cara pasang di skrin utama, Android. 1: Buka link dalam Chrome. 2: Tekan ⋮ di atas kanan. 3: Pilih Tambah ke skrin utama (atau Pasang apl). 4: Namakan Tabung Emas, tekan Tambah. Penting: pasang dulu, baru isi data; sentiasa buka dari ikon; simpan fail sandaran sebulan sekali.'
+};
+let CALC={preset:'haji-muassasah',cname:'',cg:'',years:5};
+let OB={step:0,name:'',has:false,grams:'',modal:'',since:'',day:28,time:'09:00',amount:'500',err:''};
+
+/* ---------- cloud (claude.ai) ---------- */
+const CLOUD={state:'local',verified:false,ref:null,priceRef:null,uid:null,owner:false,name:'',chain:Promise.resolve(),timer:null};
+async function connect(){
+  if(!(window.claude&&typeof window.claude.use==='function')) return;
+  let db=null,user=null;
+  try{[db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);}catch(e){return;}
+  if(user){try{const me=await user.me();CLOUD.uid=me.id;CLOUD.owner=!!me.isOwner;CLOUD.name=me.name||'';}catch(e){}}
+  if(CLOUD.name&&!OB.name){OB.name=firstName(CLOUD.name);}
+  if(!db){render();return;}
+  try{CLOUD.priceRef=db.doc('config/harga');CLOUD.priceRef.onSnapshot(onSharedPrice,()=>{});}catch(e){}
+  if(!CLOUD.uid){render();return;}
+  try{CLOUD.ref=db.doc('data/users/'+CLOUD.uid+'/state');}catch(e){render();return;}
+  let first=true;
+  CLOUD.ref.onSnapshot(snap=>{
+    if(snap.metadata&&snap.metadata.hasPendingWrites) return;
+    const remote=snap.exists?snap.data():null;
+    if(remote) CLOUD.verified=true;
+    if(first){
+      first=false;CLOUD.state='cloud';
+      if(remote&&(remote.updatedAt||0)>=(REAL.updatedAt||0)&&remote.onboarded) adopt(remote);
+      else if(REAL.onboarded) queueCloudWrite();
+      render();return;
+    }
+    if(remote&&(remote.updatedAt||0)>(REAL.updatedAt||0)){adopt(remote);render();}
+  },()=>{CLOUD.state='local';render();});
+}
+function adopt(remote){REAL=normalize(clone(remote));adoptPrice(PUB_PRICE);lsSet(REAL);if(!DEMO) S=REAL;}
+function queueCloudWrite(){
+  if(CLOUD.state!=='cloud'||!CLOUD.ref) return;
+  clearTimeout(CLOUD.timer);
+  CLOUD.timer=setTimeout(()=>{
+    const body=clone(REAL);
+    const attempt=(retry)=>CLOUD.ref.set(body).then(()=>{if(!CLOUD.verified){CLOUD.verified=true;render();}},err=>{
+      const code=err&&err.code;
+      if(code==='unavailable'&&retry) return new Promise(r=>setTimeout(r,800+Math.random()*800)).then(()=>attempt(false));
+      if(code==='quota_exceeded') toast('Storan penuh. Padam rekod lama atau buat sandaran.');
+      else {CLOUD.state='readonly';render();}
+    });
+    CLOUD.chain=CLOUD.chain.then(()=>attempt(true));
+  },600);
+}
+/* Take a published or shared price when it is newer than the one this device has. Returns true when the price itself changed. */
+function adoptPrice(d){
+  if(!d||!(d.value>0)||!isDate(d.date)) return false;
+  const at=+(d.updatedAt||d.at)||0;
+  if(at<=(REAL.price.at||0)) return false;
+  const same=+d.value===REAL.price.value&&d.date===REAL.price.date;
+  REAL.price={value:+d.value,date:d.date,at,src:d.src||'shared'};
+  if(!same) upsertHistory(REAL,d.date,+d.value);
+  return !same;
+}
+function onSharedPrice(snap){
+  if(!snap.exists) return;
+  if(adoptPrice(snap.data()||{})&&REAL.onboarded&&!DEMO) save(); else render();
+}
+function upsertHistory(st,d,p){
+  st.priceHistory=st.priceHistory.filter(x=>x.d!==d);
+  st.priceHistory.push({d,p});
+  st.priceHistory.sort((a,b)=>a.d.localeCompare(b.d));
+  if(st.priceHistory.length>400) st.priceHistory=st.priceHistory.slice(-400);
+}
+let PERSIST_ASKED=false;
+function askPersist(){
+  if(PERSIST_ASKED) return;PERSIST_ASKED=true;
+  try{if(navigator.storage&&navigator.storage.persist) navigator.storage.persisted().then(p=>{if(!p) navigator.storage.persist();}).catch(()=>{});}catch(e){}
+}
+function save(){
+  if(DEMO){render();return;}
+  REAL.updatedAt=Date.now();
+  lsSet(REAL);
+  askPersist();
+  queueCloudWrite();
+  render();
+}
+
+/* ---------- calculations ---------- */
+const byDate=(a,b)=>a.date.localeCompare(b.date);
+const KORDER={awal:0,beli:1,jual:2};
+const sortedRecs=recs=>[...recs].sort((a,b)=>a.date.localeCompare(b.date)||(KORDER[a.kind]-KORDER[b.kind])||((a.t||0)-(b.t||0)));
+/* Weighted average cost: a sale removes grams at the current average cost, so the average itself stays the same; the difference is realised profit. */
+function applyRec(acc,r){
+  if(r.kind==='jual'){
+    const avg=acc.g>0?acc.cost/acc.g:0,q=Math.min(r.grams,acc.g),cs=q*avg;
+    acc.g-=q;acc.cost-=cs;if(acc.g<1e-9){acc.g=0;acc.cost=0;}
+    return {avg,costSold:cs,profit:r.rm-cs};
+  }
+  acc.g+=r.grams;acc.cost+=r.rm;return null;
+}
+function ledger(recs){
+  const acc={g:0,cost:0};let realized=0,soldRM=0,soldG=0,boughtRM=0;const sales=[];
+  for(const r of sortedRecs(recs)){
+    const x=applyRec(acc,r);
+    if(x){realized+=x.profit;soldRM+=r.rm;soldG+=r.grams;sales.push({r,...x});}
+    else boughtRM+=r.rm;
+  }
+  return {grams:acc.g,cost:acc.cost,avg:acc.g>0?acc.cost/acc.g:0,realized,soldRM,soldG,boughtRM,sales};
+}
+function totals(st){
+  st=st||S;
+  const L=ledger(st.records),y=String(new Date().getFullYear());
+  let yg=0,count=0,first=null;
+  for(const r of st.records){
+    if(r.kind==='beli'){count++;if(r.date.startsWith(y)) yg+=r.grams;if(!first||r.date<first) first=r.date;}
+  }
+  const p=st.price.value,val=L.grams*p;
+  return {grams:L.grams,modal:L.cost,yearG:yg,count,first,value:val,gain:val-L.cost,gainPct:L.cost>0?(val/L.cost-1)*100:0,avg:L.avg,
+    realized:L.realized,soldRM:L.soldRM,soldG:L.soldG,boughtRM:L.boughtRM,sales:L.sales,hasSales:L.sales.length>0};
+}
+function available(date,excludeId){return ledger(S.records.filter(r=>r.id!==excludeId&&r.date<=date));}
+function streak(){
+  const months=new Set(S.records.filter(r=>r.kind==='beli').map(r=>r.date.slice(0,7)));
+  const now=new Date();
+  let d=new Date(now.getFullYear(),now.getMonth(),1);
+  const key=x=>`${x.getFullYear()}-${pad(x.getMonth()+1)}`;
+  if(!months.has(key(d))) d=new Date(d.getFullYear(),d.getMonth()-1,1);
+  let n=0;
+  while(months.has(key(d))){n++;d=new Date(d.getFullYear(),d.getMonth()-1,1);}
+  return n;
+}
+function dueIn(y,m){const dim=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(S.reminder.day,dim));}
+function reminderStatus(){
+  const now=new Date(),y=now.getFullYear(),m=now.getMonth(),day=now.getDate();
+  const ym=`${y}-${pad(m+1)}`;
+  const due=dueIn(y,m);
+  const saved=S.records.some(r=>r.kind==='beli'&&r.date.slice(0,7)===ym);
+  if(saved) return {state:'done',next:dueIn(y,m+1)};
+  if(day===due.getDate()) return {state:'today',next:due};
+  if(day===due.getDate()-1) return {state:'tomorrow',next:due};
+  if(day>due.getDate()) return {state:'late',next:due,days:day-due.getDate()};
+  return {state:'upcoming',next:due,days:due.getDate()-day};
+}
+function nextDue(){
+  const now=new Date(),y=now.getFullYear(),m=now.getMonth();
+  const due=dueIn(y,m);
+  const today=new Date(y,m,now.getDate());
+  return due>=today?due:dueIn(y,m+1);
+}
+function goalStats(g){
+  const recs=S.records.filter(r=>r.goalId===g.id);
+  const have=Math.max(0,recs.reduce((a,r)=>a+(r.kind==='jual'?-r.grams:r.grams),0));
+  const start=parseD(g.start);
+  const end=addMonths(start,g.years*12);
+  const now=new Date();
+  const monthsLeft=Math.max(1,monthsBetween(now,end));
+  const left=Math.max(0,g.grams-have);
+  const need=left/monthsLeft;
+  const done=g.grams>0?Math.min(100,have/g.grams*100):0;
+  const sixAgo=new Date(now.getFullYear(),now.getMonth()-6,now.getDate());
+  const recent=recs.filter(r=>r.kind==='beli'&&parseD(r.date)>sixAgo);
+  const firstRecent=recent.length?recent.map(r=>r.date).sort()[0]:null;
+  const span=firstRecent?Math.max(1,Math.min(6,monthsBetween(parseD(firstRecent),now)+1)):6;
+  const pace=recent.reduce((a,r)=>a+r.grams,0)/span;
+  let eta=null;
+  if(left<=0) eta='done';
+  else if(pace>0) eta=new Date(now.getFullYear(),now.getMonth()+Math.ceil(left/pace),1);
+  let status='idle';
+  if(left<=0) status='done';
+  else if(eta&&eta!=='done') status=eta<=end?'good':'warn';
+  return {have,end,monthsLeft,left,need,needRM:need*S.price.value,done,pace,eta,status};
+}
+function pricePoints(){
+  const map=new Map();
+  const add=(d,p)=>{if(!map.has(d)) map.set(d,[]);map.get(d).push(p);};
+  S.priceHistory.forEach(x=>add(x.d,x.p));
+  S.records.forEach(r=>{if(r.kind==='beli') add(r.date,r.price);});
+  add(S.price.date,S.price.value);
+  return [...map.entries()].map(([d,ps])=>({t:parseD(d).getTime(),p:ps.reduce((a,b)=>a+b,0)/ps.length})).sort((a,b)=>a.t-b.t);
+}
+function priceAt(t,pts){
+  if(!pts.length) return S.price.value;
+  if(t<=pts[0].t) return pts[0].p;
+  if(t>=pts[pts.length-1].t) return pts[pts.length-1].p;
+  for(let i=1;i<pts.length;i++){
+    if(t<=pts[i].t){const a=pts[i-1],b=pts[i];return a.p+(b.p-a.p)*(t-a.t)/(b.t-a.t);}
+  }
+  return S.price.value;
+}
+function monthlySeries(){
+  const recs=sortedRecs(S.records);
+  if(!recs.length) return [];
+  const pts=pricePoints();
+  const first=parseD(recs[0].date),now=new Date();
+  let y=first.getFullYear(),m=first.getMonth(),i=0;
+  const acc={g:0,cost:0};
+  const out=[];
+  while(y<now.getFullYear()||(y===now.getFullYear()&&m<=now.getMonth())){
+    const isNow=y===now.getFullYear()&&m===now.getMonth();
+    const end=isNow?new Date(y,m,now.getDate()):new Date(y,m+1,0);
+    while(i<recs.length&&parseD(recs[i].date)<=end){applyRec(acc,recs[i]);i++;}
+    const p=isNow?S.price.value:priceAt(end.getTime(),pts);
+    out.push({y,m,grams:acc.g,modal:acc.cost,price:p,value:acc.g*p});
+    m++;if(m>11){m=0;y++;}
+  }
+  return out;
+}
+const PERIODS=[{k:'6',label:'6 bulan',months:6},{k:'12',label:'1 tahun',months:12},{k:'36',label:'3 tahun',months:36},{k:'all',label:'Semua',months:0}];
+function periodStats(){
+  const p=PERIODS.find(x=>x.k===PERIOD)||PERIODS[3];
+  const now=new Date();
+  const start=p.months?ymdOf(new Date(now.getFullYear(),now.getMonth()-p.months,now.getDate())):'0000-00-00';
+  const recs=S.records.filter(r=>r.kind!=='jual'&&r.date>start);
+  const modal=recs.reduce((a,r)=>a+r.rm,0),grams=recs.reduce((a,r)=>a+r.grams,0);
+  const value=grams*S.price.value;
+  const sales=ledger(S.records).sales.filter(x=>x.r.date>start);
+  const sold={count:sales.length,rm:sales.reduce((a,x)=>a+x.r.rm,0),g:sales.reduce((a,x)=>a+x.r.grams,0),profit:sales.reduce((a,x)=>a+x.profit,0)};
+  return {p,modal,grams,value,gain:value-modal,pct:modal>0?(value/modal-1)*100:0,count:recs.length,sold};
+}
+function calcTarget(){
+  const p=PRESETS.find(x=>x.key===CALC.preset)||PRESETS[0];
+  if(p.key==='lain') return {key:'lain',name:CALC.cname.trim()||'Matlamat Lain',g:parseNum(CALC.cg)>0?parseNum(CALC.cg):0};
+  return {key:p.key,name:p.name,g:p.g};
+}
+function calcResult(){
+  const t=calcTarget(),months=CALC.years*12,per=t.g/months;
+  const rows=[];
+  for(let y=1;y<=CALC.years;y++) rows.push(Math.min(t.g,per*12*y));
+  return {t,per,perRM:per*S.price.value,rows,total:t.g*S.price.value};
+}
+
+/* ---------- demo ---------- */
+function makeDemo(){
+  const st=blankState();
+  st.onboarded=true;st.name='Aisyah';
+  const now=new Date();
+  const dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+  const rday=now.getDate()<dim?now.getDate()+1:now.getDate();
+  st.reminder={day:rday,time:'09:00',amount:500};
+  st.price={...REAL.price};
+  const cur=(now.getFullYear()-2025)*12+now.getMonth();
+  const p0=385,pEnd=st.price.value;
+  const priceIdx=i=>Math.round(p0+(pEnd-p0)*(i/Math.max(1,cur))+(i>0&&i<cur?7*Math.sin(i*1.7):0));
+  st.goals=[
+    {id:'g1',key:'haji-muassasah',name:'Haji (Muassasah)',grams:50,years:5,start:'2025-01-05'},
+    {id:'g2',key:'umrah',name:'Umrah',grams:20,years:2,start:'2026-06-01'}
+  ];
+  st.mainGoalId='g1';
+  st.records.push({id:'a0',date:'2025-01-05',rm:4125,price:330,grams:12.5,goalId:'g1',note:'Baki emas sedia ada',kind:'awal'});
+  for(let i=0;i<=cur;i++){
+    const y=2025+Math.floor(i/12),m=i%12;
+    if(i===14) continue;
+    if(i===cur) continue;
+    const date=`${y}-${pad(m+1)}-${pad(Math.min(28,rday))}`;
+    const price=priceIdx(i);
+    st.records.push({id:'d'+i,date,rm:300,price,grams:r4(300/price),goalId:'g1',note:'',kind:'beli'});
+    if(i>=18) st.records.push({id:'u'+i,date,rm:200,price,grams:r4(200/price),goalId:'g2',note:'',kind:'beli'});
+    if(i===19&&i<cur){const sp=price-15;st.records.push({id:'s'+i,t:1,date,rm:r2(1.5*sp),price:sp,grams:1.5,goalId:'g1',note:'Yuran sekolah anak',kind:'jual'});}
+  }
+  return st;
+}
+function setDemo(on){
+  DEMO=on;S=on?makeDemo():REAL;
+  closeSheet(true);
+  if(location.hash!=='#utama') location.hash='#utama'; else render();
+  window.scrollTo(0,0);
+}
+
+/* ---------- toast ---------- */
+let toastTimer=null;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true;},2600);}
+
+/* ---------- views ---------- */
+function greetName(){return S.name||(DEMO?'':firstName(CLOUD.name));}
+function moveCard(){
+  if(!ON_CLAUDE) return '';
+  const has=REAL.onboarded&&(REAL.records.length||REAL.goals.length);
+  return `<section class="move-card">
+    <b>Tabung Emas dah pindah ke alamat baru</b>
+    <span>${has?'Di alamat baru, data anda tersimpan kekal dalam telefon dan boleh disandarkan. Pindahkan data anda dalam 3 langkah:':'Sila guna app baru. Data tersimpan kekal, dan ikon emas boleh dipasang di skrin utama.'}</span>
+    ${has?'<ol><li>Tekan <b>Salin data saya</b>.</li><li>Tekan <b>Buka app baru</b>, kemudian pasang di skrin utama.</li><li>Buka app baru dari ikon, tekan <b>Pindah data</b>, tampal, dan tekan <b>Pulihkan data</b>.</li></ol>':''}
+    <div class="btn-row">${has?'<button class="btn btn-wine" data-action="copy-move">Salin data saya</button>':''}<a class="btn btn-gold" href="${NEW_URL}" target="_blank" rel="noopener">Buka app baru</a></div>
+    ${MOVE_TEXT?`<div class="field"><label for="move-txt">Salinan automatik tak berjaya. Tekan lama dalam kotak ini, pilih Pilih Semua, kemudian Salin.</label><textarea id="move-txt" readonly>${esc(MOVE_TEXT)}</textarea></div>`:''}
+  </section>`;
+}
+function hello(){
+  const n=greetName();
+  return `${moveCard()}<header class="hello"><h1>Assalamualaikum${n?', '+esc(n):''}</h1>
+  <p>${fmtDate(todayStr())}</p></header>`;
+}
+function priceSteps(inSheet){
+  return `<p class="pc-h">${ico('alert')}Info penting</p>
+  <p>Harga emas berubah setiap hari. App ini tak dijamin dapat harga terkini secara automatik, jadi sentiasa semak sendiri sebelum topup.</p>
+  <ol>
+    <li>Buka laman <b>publicgold.com.my</b> atau app Public Gold.</li>
+    <li>Cari <b>Gold Accumulation Program (24K)</b>. Lihat baris <b>“RM ___ = 1.0000 gram”</b>.</li>
+    <li>${inSheet?'Taip nombor itu di bawah':'Tekan <b>Kemas kini</b>, taip nombor itu'}, kemudian tekan <b>Simpan harga</b>.</li>
+  </ol>`;
+}
+function priceCard(){
+  const fresh=S.price.date===todayStr();
+  const open=!fresh||PRICE_HELP;
+  return `<section class="pricecard${fresh?'':' stale-card'}">
+    <div class="pc-top"><div><p class="eyebrow">Harga GAP 1 gram</p><p class="pc-v">${rmP(S.price.value)}</p><p class="pc-s">${fresh?'':'Belum dikemas kini hari ini · '}${priceSrc()}</p></div>
+    <button class="btn btn-wine" data-action="price">Kemas kini</button></div>
+    ${open?`<div class="pc-info">${priceSteps(false)}${fresh?`<button class="pc-toggle" data-action="price-help">Tutup</button>`:''}</div>`:
+    `<div class="pc-ok">${ico('check')}<span>Harga hari ini dah dikemas kini. Semak semula sebelum topup.</span><button class="pc-toggle" data-action="price-help">Cara semak</button></div>`}
+  </section>`;
+}
+function demoBar(){return DEMO?`<div class="demo-bar" role="note"><span>Mod contoh: data rekaan, tidak disimpan</span><button data-action="demo-off">Keluar</button></div>`:'';}
+function banner(){
+  const st=reminderStatus(),r=S.reminder,amt=rm(r.amount,0);
+  const nd=st.next?`${st.next.getDate()} ${MON[st.next.getMonth()]}`:'';
+  const add=`<button class="btn btn-wine" data-action="add">${ico('plus')} Rekod</button>`;
+  if(st.state==='today') return `<section class="remind"><span class="bell">${icoFill('bell')}</span><div class="txt"><b>Hari ini tarikh simpanan anda!</b><span>Masa topup ${amt} ke Akaun Emas GAP. Lepas topup, rekod di sini.</span></div>${add}</section>`;
+  if(st.state==='tomorrow') return `<section class="remind"><span class="bell">${icoFill('bell')}</span><div class="txt"><b>Esok tarikh simpanan anda</b><span>Sediakan ${amt} untuk topup Akaun Emas GAP pada ${nd}.</span></div>${add}</section>`;
+  if(st.state==='late') return `<section class="remind"><span class="bell">${icoFill('bell')}</span><div class="txt"><b>Simpanan bulan ini belum direkod</b><span>Tarikh simpanan anda ${r.day} haribulan. Dah topup? Rekod sekarang supaya kekal konsisten.</span></div>${add}</section>`;
+  if(st.state==='done') return `<section class="remind quiet done"><span class="bell">${ico('check')}</span><div class="txt"><b>Simpanan ${MONTHS[new Date().getMonth()]} dah direkod</b><span>Seterusnya ${nd}, ${timeLabel(r.time)}. Teruskan!</span></div></section>`;
+  return `<section class="remind quiet"><span class="bell">${ico('clock')}</span><div class="txt"><b>Simpanan seterusnya: ${nd}</b><span>Lagi ${st.days} hari · topup ${amt}</span></div>${add}</section>`;
+}
+function tile(k,v,s,cls){return `<div class="tile"><p class="k">${k}</p><p class="v${cls?' '+cls:''}">${v}</p><p class="s">${s}</p></div>`;}
+function vUtama(){
+  const t=totals(),y=new Date().getFullYear(),mg=S.goals.find(g=>g.id===S.mainGoalId);
+  const up=t.gain>=0,has=t.grams>0&&t.modal>0;
+  const msg=!has?'Mula dengan topup pertama, kemudian rekod di sini.':up?'Tahniah, simpanan emas anda dah untung. Teruskan konsisten hingga capai matlamat 1kg 1 keluarga.':'Harga emas memang naik turun. Yang penting, terus simpan ikut jadual.';
+  const since=((S.price.value-BASE_2015.price)/BASE_2015.price)*100;
+  return `${demoBar()}${hello()}${priceCard()}${banner()}${backupNudge()}
+  <section class="card"><div class="leaf">Emas terkumpul setakat ini</div><div class="card-body">
+    <p class="big">${gr(t.grams)}<small>gram</small></p>
+    <div class="tiles">
+      ${t.hasSales?tile('Modal emas yang ada',rm(t.modal),'selepas tolak jualan'):tile('Jumlah pembelian emas',rm(t.modal),'kos pernah dibayar')}
+      ${tile('Ditambah tahun ini','+'+gr(t.yearG,2)+'g','sejak Jan '+y,'up')}
+      ${tile('Kali menyimpan',t.count+' kali',t.first?'sejak '+MON[parseD(t.first).getMonth()]+' '+parseD(t.first).getFullYear():'belum ada topup direkod')}
+      ${tile('Konsisten',streak()+' bulan','berturut-turut menyimpan')}
+    </div>
+    <div class="worth">
+      <p class="k">Nilai semasa simpanan emas anda</p>
+      <p class="v">${rm(t.value)}${has?`<span class="pill ${up?'up':'down'}">${icoFill(up?'up':'down')}${num(Math.abs(t.gainPct),1)}%</span>`:''}</p>
+      ${has?`<p class="gain ${up?'up':'down'}">${up?'Untung':'Rugi'} ${rm(Math.abs(t.gain))}</p>`:''}
+      ${t.hasSales?`<p class="s">${t.realized>=0?'Untung':'Rugi'} dari jualan: <b class="${t.realized>=0?'up':'down'}">${rm(Math.abs(t.realized))}</b> (${gr(t.soldG)} g dijual)</p>`:''}
+      <p class="s">Berdasarkan harga emas GAP ${rmP(S.price.value)}/g</p>
+      <hr><p class="msg">${msg}</p>
+    </div>
+  </div></section>
+  ${mg?goalCard(mg,true):goalPromo()}
+  <p class="fact">Harga emas GAP naik <b>${num(since,1)}%</b> sejak ${BASE_2015.date} (RM${BASE_2015.price} → ${rmP(S.price.value)} segram). Emas yang disimpan hari ini ialah aset untuk masa depan.</p>`;
+}
+function backupNudge(){
+  if(DEMO||!REAL.records.length) return '';
+  const last=REAL.lastBackup?parseD(REAL.lastBackup).getTime():0;
+  if(Date.now()-last<30*864e5) return '';
+  return `<section class="remind quiet"><span class="bell">${ico('alert')}</span><div class="txt"><b>Simpan sandaran data anda</b><span>${REAL.lastBackup?'Sandaran terakhir '+fmtDate(REAL.lastBackup)+'.':'Belum pernah simpan sandaran.'} Supaya rekod selamat kalau tukar telefon.</span></div><button class="btn btn-wine" data-action="export">Simpan</button></section>`;
+}
+function goalPromo(){
+  return `<section class="card"><div class="card-body"><div class="promo"><span class="ic">${ico('calc')}</span><p><b>Belum ada matlamat</b>Kira berapa gram sebulan untuk Haji, Umrah atau pendidikan anak.</p></div><button class="btn btn-wine btn-block" data-action="calc">Buka kalkulator</button></div></section>`;
+}
+function statusChip(s){
+  if(s.status==='done') return `<span class="chip good">${ico('check')}Tercapai</span>`;
+  if(s.status==='good') return `<span class="chip good">${ico('check')}Atas landasan</span>`;
+  if(s.status==='warn') return `<span class="chip warn">${ico('alert')}Perlu tambah</span>`;
+  return `<span class="chip idle">${ico('clock')}Belum mula</span>`;
+}
+function goalCard(g,compact){
+  const s=goalStats(g),main=g.id===S.mainGoalId;
+  const eta=s.eta==='done'?'Dah capai':s.eta?`${MON[s.eta.getMonth()]} ${s.eta.getFullYear()}`:'Rekod simpanan dulu';
+  const c=CONFIRM.goal===g.id;
+  return `<section class="card"><div class="card-body">
+    <div class="goal-top"><div>${main?`<span class="badge-main">${icoFill('star')}Matlamat utama</span>`:'<span class="eyebrow">Matlamat</span>'}<h2 class="h2">${esc(g.name)}</h2></div>${statusChip(s)}</div>
+    <div class="goal-num"><b>${gr(s.have,2)}g</b><span>/ ${gShort(g.grams)}</span><em>${num(s.done,0)}%</em></div>
+    <div class="bar" role="progressbar" aria-valuenow="${Math.round(s.done)}" aria-valuemin="0" aria-valuemax="100" aria-label="Kemajuan ${esc(g.name)}"><i style="width:${s.done}%"></i></div>
+    <dl class="facts">
+      <div><dt>Sasaran siap</dt><dd>${MON[s.end.getMonth()]} ${s.end.getFullYear()} (${g.years} tahun)</dd></div>
+      ${s.left>0?`<div><dt>Perlu sebulan</dt><dd>${gr(s.need,2)}g ≈ ${rm(s.needRM,0)}</dd></div>`:''}
+      <div><dt>Ikut kadar sekarang</dt><dd>${eta}</dd></div>
+    </dl>
+    ${compact?`<button class="btn btn-line btn-block" data-action="tab" data-v="matlamat">Lihat semua matlamat</button>`:
+      c?`<div class="confirm"><p>Padam matlamat ini? Rekod simpanan anda tidak dipadam.</p><div class="btn-row"><button class="btn btn-danger" data-action="goal-del-yes" data-id="${g.id}">Ya, padam</button><button class="btn btn-line" data-action="confirm-cancel">Batal</button></div></div>`:
+      `<div class="btn-row">${main?'':`<button class="btn btn-ghost" data-action="goal-main" data-id="${g.id}">${ico('star')}Jadikan utama</button>`}<button class="btn btn-line" data-action="goal-del" data-id="${g.id}">Padam</button></div>`}
+  </div></section>`;
+}
+function vMatlamat(){
+  const goals=[...S.goals].sort((a,b)=>(b.id===S.mainGoalId)-(a.id===S.mainGoalId));
+  return `${demoBar()}<header class="pagehead"><h1>Matlamat simpanan</h1><p>Tetapkan sasaran gram, kami kira berapa perlu disimpan setiap bulan.</p></header>
+  <section class="card"><div class="card-body"><div class="promo"><span class="ic">${ico('calc')}</span><p><b>Kalkulator Matlamat Emas</b>Berapa gram sebulan untuk capai matlamat anda?</p></div><button class="btn btn-wine btn-block" data-action="calc">${ico('plus')} Kira & tambah matlamat</button></div></section>
+  ${goals.length?goals.map(g=>goalCard(g,false)).join(''):
+  `<section class="card"><div class="empty">${ingotSVG('ill')}<b>Belum ada matlamat</b><p>Pilih matlamat seperti Haji atau Umrah, tetapkan tempoh, dan simpan sebagai matlamat anda.</p></div></section>`}
+  ${goals.length>1?`<p class="fine" style="color:var(--on-ground-2)">Setiap rekod simpanan boleh dikira untuk satu matlamat. Pilih matlamat semasa merekod.</p>`:''}`;
+}
+function vRekod(){
+  const t=totals();
+  const recs=[...S.records].sort((a,b)=>b.date.localeCompare(a.date));
+  const years=[];
+  recs.forEach(r=>{const y=r.date.slice(0,4);let g=years.find(x=>x.y===y);if(!g){g={y,list:[],g:0,rm:0,sg:0};years.push(g);}g.list.push(r);if(r.kind==='jual') g.sg+=r.grams; else {g.g+=r.grams;g.rm+=r.rm;}});
+  const gname=id=>{const g=S.goals.find(x=>x.id===id);return g?g.name:'';};
+  const profitOf=new Map(t.sales.map(x=>[x.r.id,x.profit]));
+  const row=r=>{
+    const d=parseD(r.date),gn=gname(r.goalId);
+    if(r.kind==='jual'){
+      const pr=profitOf.get(r.id)||0;
+      return `<button class="rec sale" data-action="edit" data-id="${esc(r.id)}"><span class="d"><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></span><span class="mid"><b>Jual · ${rm(r.rm)}</b><small>@ ${rmP(r.price)}/g · ${pr>=0?'untung':'rugi'} ${rm(Math.abs(pr))}${gn?' · '+esc(gn):''}${r.note?' · '+esc(r.note):''}</small></span><span class="g out">−${gr(r.grams)} g</span></button>`;
+    }
+    const sub=r.kind==='awal'?`kos purata ${rm(r.price)}/g${gn?' · '+esc(gn):''}`:`@ ${rmP(r.price)}/g${gn?' · '+esc(gn):''}${r.note?' · '+esc(r.note):''}`;
+    return `<button class="rec" data-action="edit" data-id="${esc(r.id)}"><span class="d"><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></span><span class="mid"><b>${r.kind==='awal'?'Baki emas sedia ada':rm(r.rm)}</b><small>${sub}</small></span><span class="g">+${gr(r.grams)} g</span></button>`;
+  };
+  return `${demoBar()}<header class="pagehead"><h1>Rekod simpanan</h1><p>Setiap kali topup Akaun Emas GAP, rekod di sini.</p></header>
+  <div class="btn-row"><button class="btn btn-gold" data-action="add">${ico('plus')} Simpan emas</button><button class="btn btn-line btn-onsoft" data-action="add-jual">${ico('coins')} Jual emas</button></div>
+  <section class="card"><div class="card-body"><div class="sumrow">
+    <div><small>Emas</small><b>${gr(t.grams,2)} g</b></div><div><small>Modal</small><b>${rm(t.modal,0)}</b></div><div><small>Rekod</small><b>${S.records.length}</b></div>
+  </div></div></section>
+  ${years.length?years.map(y=>`<section class="card"><div class="yearhead"><b>${y.y}</b><span>+${gr(y.g,2)} g · ${rm(y.rm,0)}${y.sg?` · jual ${gr(y.sg,2)} g`:''}</span></div>${y.list.map(row).join('')}</section>`).join(''):
+  `<section class="card"><div class="empty">${ingotSVG('ill')}<b>Belum ada rekod</b><p>Lepas topup Akaun Emas GAP, tekan “Rekod simpanan baru”. Dah ada emas sebelum ini? Rekod sebagai baki sedia ada.</p><button class="btn btn-ghost" data-action="add-awal">Rekod baki emas sedia ada</button></div></section>`}`;
+}
+function vHasil(){
+  const t=totals();
+  if(!S.records.length) return `${demoBar()}<header class="pagehead"><h1>Hasil simpanan</h1><p>Lihat untung emas anda ikut tempoh.</p></header><section class="card"><div class="empty">${ingotSVG('ill')}<b>Belum ada data</b><p>Graf nilai dan untung akan muncul selepas rekod simpanan pertama.</p><button class="btn btn-wine" data-action="add">${ico('plus')} Rekod simpanan</button></div></section>`;
+  const ps=periodStats(),all=!ps.p.months;
+  const heroGain=all?t.gain+t.realized:ps.gain,up=heroGain>=0;
+  const heroPct=all?(t.boughtRM>0?heroGain/t.boughtRM*100:0):ps.pct;
+  const byYear=[];
+  [...S.records].filter(r=>r.kind!=='jual').sort(byDate).forEach(r=>{const y=r.date.slice(0,4);let g=byYear.find(x=>x.y===y);if(!g){g={y,g:0,rm:0};byYear.push(g);}g.g+=r.grams;g.rm+=r.rm;});
+  const diff=t.avg>0?(S.price.value/t.avg-1)*100:0;
+  return `${demoBar()}<header class="pagehead"><h1>Hasil simpanan</h1><p>Lihat untung emas anda ikut tempoh.</p></header>
+  <section class="card"><div class="card-body">
+    <div class="periods" role="group" aria-label="Tempoh">${PERIODS.map(p=>`<button data-action="period" data-p="${p.k}" aria-pressed="${PERIOD===p.k}">${p.label}</button>`).join('')}</div>
+    <div class="hero-gain"><p class="k">${all?(t.hasSales?'Untung keseluruhan (termasuk jualan)':'Semua emas yang anda simpan'):`Emas yang dibeli dalam ${ps.p.label} lepas`}</p>
+      <p class="v ${up?'up':'down'}">${all||ps.count?(up?'+':'−')+rm(Math.abs(heroGain)):'RM0.00'}</p>
+      <p class="k">${all&&t.hasSales?`Emas yang ada ${t.gain>=0?'+':'−'}${rm(Math.abs(t.gain))} · dari jualan ${t.realized>=0?'+':'−'}${rm(Math.abs(t.realized))}`:all||ps.count?`${up?'untung':'rugi'} ${num(Math.abs(heroPct),1)}% ikut harga hari ini`:'Tiada belian dalam tempoh ini'}</p></div>
+    <div class="sumrow">${all?`<div><small>${t.hasSales?'Modal emas ada':'Disimpan'}</small><b>${rm(t.modal,0)}</b></div><div><small>Emas</small><b>${gr(t.grams,2)} g</b></div><div><small>Nilai kini</small><b>${rm(t.value,0)}</b></div>`:
+      `<div><small>Disimpan</small><b>${rm(ps.modal,0)}</b></div><div><small>Emas</small><b>${gr(ps.grams,2)} g</b></div><div><small>Nilai kini</small><b>${rm(ps.value,0)}</b></div>`}</div>
+    ${!all&&ps.sold.count?`<p class="fine">Jualan dalam tempoh ini: ${gr(ps.sold.g,2)} g, terima ${rm(ps.sold.rm,0)}, ${ps.sold.profit>=0?'untung':'rugi'} ${rm(Math.abs(ps.sold.profit),0)}.</p>`:''}
+  </div></section>
+  <section class="card"><div class="card-body">
+    <h2 class="h2">Nilai emas vs modal</h2>
+    <div class="legend"><span><svg viewBox="0 0 22 8"><line x1="1" y1="4" x2="21" y2="4" stroke="var(--s-nilai)" stroke-width="2.5" stroke-linecap="round"/></svg>Nilai emas</span><span><svg viewBox="0 0 22 8"><line x1="1" y1="4" x2="21" y2="4" stroke="var(--s-modal)" stroke-width="2.5" stroke-dasharray="5 3"/></svg>${t.hasSales?'Modal emas yang ada':'Modal (jumlah dibayar)'}</span></div>
+    <div class="chart" id="chart"></div>
+    <p class="fine">Nilai bulan lepas dianggar dari harga yang anda rekod. Tekan mana-mana bahagian graf, atau geser bar di bawah graf, untuk lihat setiap bulan.</p>
+  </div></section>
+  <section class="card"><div class="card-body">
+    <div class="promo"><span class="ic">${ico('coins')}</span><p><b>Kos purata ${rm(t.avg)}/g</b>Harga GAP hari ini ${rmP(S.price.value)}/g, ${diff>=0?'lebih tinggi':'lebih rendah'} ${num(Math.abs(diff),1)}% daripada kos purata anda.</p></div>
+    ${t.hasSales?(()=>{const net=t.boughtRM-t.soldRM;return `<dl class="facts">
+      <div><dt>Jumlah pernah dibayar</dt><dd>${rm(t.boughtRM)}</dd></div>
+      <div><dt>Duit dari jualan</dt><dd>${rm(t.soldRM)}</dd></div>
+      <div><dt>Modal bersih segram</dt><dd>${net>0&&t.grams>0?rm(net/t.grams)+'/g':'Modal dah pulang'}</dd></div></dl>
+      <p class="fine">Kos purata tak berubah bila anda jual: emas yang dijual keluar ikut kos purata, dan bezanya jadi untung jualan. Modal bersih segram pula turun, sebab duit jualan dah pulangkan sebahagian modal.${net<=0?' Duit jualan dah melebihi jumlah dibayar, jadi emas yang tinggal ialah untung bersih.':''}</p>`;})():''}
+  </div></section>
+  ${t.hasSales?`<section class="card"><div class="card-body">
+    <h2 class="h2">Jualan emas</h2>
+    <div class="tablewrap"><table><thead><tr><th>Tarikh</th><th>Emas</th><th>Harga/g</th><th>Diterima</th><th>Untung</th></tr></thead><tbody>
+    ${[...t.sales].reverse().map(x=>`<tr><td><b>${fmtDate(x.r.date)}</b></td><td>${gr(x.r.grams,2)}g</td><td>${rmP(x.r.price)}</td><td>${rm(x.r.rm,0)}</td><td class="${x.profit>=0?'up':'down'}">${x.profit>=0?'+':'−'}${rm(Math.abs(x.profit),0)}</td></tr>`).join('')}
+    </tbody></table></div>
+  </div></section>`:''}
+  <section class="card"><div class="card-body">
+    <h2 class="h2">${t.hasSales?'Belian ikut tahun':'Ikut tahun'}</h2>
+    <div class="tablewrap"><table><thead><tr><th>Tahun</th><th>Emas</th><th>Modal</th><th>Nilai kini</th><th>Untung</th></tr></thead><tbody>
+    ${byYear.map(y=>{const v=y.g*S.price.value,p=y.rm>0?(v/y.rm-1)*100:0;return `<tr><td><b>${y.y}</b></td><td>${gr(y.g,2)}g</td><td>${rm(y.rm,0)}</td><td>${rm(v,0)}</td><td class="${p>=0?'up':'down'}">${pctTxt(p)}</td></tr>`;}).join('')}
+    </tbody></table></div>
+    ${t.hasSales?'<p class="fine">Prestasi setiap tahun belian ikut harga hari ini, termasuk emas yang dah dijual.</p>':''}
+  </div></section>`;
+}
+function vPeringatan(){
+  const r=S.reminder,nd=nextDue();
+  const days=Array.from({length:31},(_,i)=>i+1);
+  const times=[];for(let h=6;h<=22;h++){times.push(pad(h)+':00');if(h<22) times.push(pad(h)+':30');}
+  if(!times.includes(r.time)) times.unshift(r.time);
+  const ndTxt=`${nd.getDate()} ${MON[nd.getMonth()]} ${nd.getFullYear()}`;
+  return `${demoBar()}<header class="pagehead"><h1>Peringatan</h1><p>Set tarikh simpanan ikut hari gaji. Kami ingatkan setiap bulan.</p></header>
+  <section class="card"><div class="leaf">Nak saya ingatkan anda menabung setiap bulan?</div><div class="card-body">
+    <p><b>Nak simpan emas setiap berapa haribulan?</b> <span class="muted">Saya akan ingatkan anda setiap bulan.</span></p>
+    <div class="row2">
+      <div class="field"><label for="r-day">Tarikh simpanan pilihan</label><select id="r-day">${days.map(d=>`<option value="${d}"${d===r.day?' selected':''}>${d} haribulan</option>`).join('')}</select></div>
+      <div class="field"><label for="r-time">Masa peringatan</label><select id="r-time">${times.map(t=>`<option value="${t}"${t===r.time?' selected':''}>${timeLabel(t)}</option>`).join('')}</select></div>
+    </div>
+    <p class="hint">Disarankan pada hari gaji.${r.day>28?' Bulan yang lebih pendek: peringatan pada hari terakhir bulan.':''}</p>
+    <div class="field"><label for="r-amt">Jumlah topup sebulan (RM)</label><input id="r-amt" type="text" inputmode="decimal" value="${esc(r.amount)}"></div>
+    <div class="inner">
+      <p class="inner-t">Peringatan simpanan</p>
+      <p class="inner-s">Setiap ${r.day} haribulan, jam ${timeLabel(r.time)} · ${rm(r.amount,0)}</p>
+      <div class="opt"><span class="opt-i">${ico('cal')}</span><div><b class="opt-t">Google Calendar</b><p>Peringatan berulang setiap bulan. Telefon akan bagi notifikasi pada masa yang dipilih.</p></div></div>
+      <a class="btn btn-wine btn-block" href="${esc(gcalUrl())}" target="_blank" rel="noopener">Tambah ke Google Calendar</a>
+      <div class="opt"><span class="opt-i">${ico('phone')}</span><div><b class="opt-t">Kalendar iPhone</b><ol>
+        <li>Buka app <b>Kalendar</b>, tekan <b>+</b>.</li>
+        <li>Tajuk: <b>Simpan emas, topup ${rm(r.amount,0)}</b></li>
+        <li>Mula: <b>${ndTxt}</b>, ${timeLabel(r.time)}</li>
+        <li><b>Ulang</b>: Setiap Bulan</li>
+        <li><b>Amaran</b>: Pada masa acara</li></ol></div></div>
+      <button class="btn btn-ghost btn-block" data-action="copy-cal">Salin tajuk peringatan</button>
+      <div class="opt"><span class="opt-i">${ico('bell')}</span><div><b class="opt-t">Peringatan dalam app</b><p>Keluar di tab Utama sehari sebelum dan pada hari tarikh simpanan.</p></div></div>
+      <p class="fine">Nak tukar tarikh atau masa? Tambah ke kalendar sekali lagi, kemudian padam peringatan lama dalam kalendar.</p>
+    </div>
+  </div></section>
+  ${settingsCard()}`;
+}
+function priceSrc(){
+  const p=S.price,t=p.at?new Date(p.at):null;
+  const when=t?`${t.getDate()} ${MON[t.getMonth()]}, ${timeLabel(pad(t.getHours())+':'+pad(t.getMinutes()))}`:fmtDate(p.date);
+  return p.src==='publicgold'?`auto dari laman Public Gold, ${when}`:`dikemas kini ${when}`;
+}
+function storageText(){
+  if(DEMO) return 'Mod contoh: tiada data disimpan.';
+  if(CLOUD.state==='cloud'&&CLOUD.verified) return 'Disimpan dalam akaun Claude anda. Buka link yang sama di peranti lain, data tetap ada.';
+  return 'Disimpan dalam telefon ini. Simpan sandaran sebulan sekali supaya rekod selamat kalau tukar atau hilang telefon. '+(REAL.lastBackup?'Sandaran terakhir: '+fmtDate(REAL.lastBackup)+'.':'Belum pernah simpan sandaran.');
+}
+function settingsCard(){
+  return `<section class="card"><div class="card-body">
+    <h2 class="h2">Tetapan</h2>
+    <div class="field"><label for="s-name">Nama panggilan</label><input id="s-name" type="text" maxlength="40" value="${esc(S.name)}" placeholder="Contoh: Aisyah"${DEMO?' disabled':''}></div>
+    <div class="set-row"><div><b>Harga GAP 1g</b><small>${rmP(S.price.value)} · ${priceSrc()}</small></div><button class="btn btn-line" data-action="price">Kemas kini</button></div>
+    <div class="set-row"><div><b>Simpanan data</b><small>${storageText()}</small></div></div>
+    ${DEMO?'':`<div class="btn-row"><button class="btn btn-ghost" data-action="export">Simpan fail sandaran</button><label class="btn btn-ghost" for="imp" tabindex="0">Pulihkan dari fail</label><input type="file" id="imp" accept=".json,application/json" hidden></div>
+    <div class="btn-row"><button class="btn btn-line" data-action="copy-data">Salin data (teks)</button><button class="btn btn-line" data-action="pindah">Tampal data</button></div>`}
+    ${IMPORT_PENDING?`<div class="confirm"><p>Pulihkan ${IMPORT_PENDING.records.length} rekod dan ${IMPORT_PENDING.goals.length} matlamat dari fail? Data sekarang akan diganti.</p><div class="btn-row"><button class="btn btn-danger" data-action="import-yes">Ya, pulihkan</button><button class="btn btn-line" data-action="import-no">Batal</button></div></div>`:''}
+    ${BACKUP_TEXT?`<div class="field"><label for="bk">Salin teks ini dan simpan dalam Notes</label><textarea id="bk" readonly>${esc(BACKUP_TEXT)}</textarea><button class="btn btn-ghost" data-action="copy-backup">Salin</button></div>`:''}
+    <div class="set-row"><div><b>Pasang di skrin utama</b><small>Panduan bergambar untuk iPhone dan Android.</small></div><button class="btn btn-line" data-action="pasang">Lihat cara</button></div>
+    <div class="set-row"><div><b>Mod contoh</b><small>Tunjuk app dengan data rekaan, contohnya kepada kawan.</small></div><button class="btn btn-line" data-action="${DEMO?'demo-off':'demo-on'}">${DEMO?'Tutup':'Buka'}</button></div>
+    ${DEMO?'':CONFIRM.reset?`<div class="confirm"><p>Padam semua rekod, matlamat dan tetapan anda? Ini tidak boleh dibatalkan.</p><div class="btn-row"><button class="btn btn-danger" data-action="reset-yes">Ya, padam semua</button><button class="btn btn-line" data-action="confirm-cancel">Batal</button></div></div>`:`<button class="btn-text" data-action="reset">Padam semua data saya</button>`}
+    <p class="fine">Tabung Emas · bimbingan ${esc(MENTOR)}</p>
+  </div></section>`;
+}
+
+/* ---------- welcome / onboarding ---------- */
+function ingotSVG(cls){
+  return `<svg class="${cls||'ingot'}" viewBox="0 0 240 150" aria-hidden="true"><defs>
+  <linearGradient id="ig-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1BF"/><stop offset="1" stop-color="#E9C870"/></linearGradient>
+  <linearGradient id="ig-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2B95A"/><stop offset="1" stop-color="#A97A22"/></linearGradient>
+  <linearGradient id="ig-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C7962F"/><stop offset="1" stop-color="#8E6216"/></linearGradient></defs>
+  <ellipse cx="120" cy="134" rx="104" ry="10" fill="#000" opacity=".18"/>
+  <polygon points="58,40 182,40 214,124 26,124" fill="url(#ig-front)"/>
+  <polygon points="70,18 170,18 182,40 58,40" fill="url(#ig-top)"/>
+  <polygon points="170,18 196,34 228,112 214,124 182,40" fill="url(#ig-side)"/>
+  <polygon points="196,34 228,112 214,124" fill="#7A5212" opacity=".35"/>
+  <rect x="82" y="64" width="76" height="40" rx="6" fill="none" stroke="#8E6216" stroke-opacity=".55" stroke-width="2"/>
+  <text x="120" y="83" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="17" fill="#6F4A0E">999.9</text>
+  <text x="120" y="98" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="9" letter-spacing="2" fill="#6F4A0E">FINE GOLD</text>
+  <path d="M74 22h40" stroke="#FFFBEA" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  </svg>`;
+}
+function isStandalone(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}catch(e){return false;}}
+function vWelcome(){
+  if(OB.step===0) return `<section class="welcome">${moveCard()}
+    <div class="brand"><svg viewBox="0 0 240 150" aria-hidden="true"><polygon points="58,40 182,40 214,124 26,124" fill="#C9962F"/><polygon points="70,18 170,18 182,40 58,40" fill="#EBCB78"/></svg>Tabung Emas</div>
+    <p class="w-eyebrow">Untuk penyimpan Akaun Emas GAP</p>
+    <h1><span class="nw">Sikit-sikit,</span><br><span class="nw">lama-lama</span> jadi <em>emas</em>.</h1>
+    <p class="lede"><span class="nw">Ingat tarikh simpan.</span> <span class="nw">Capai matlamat.</span> <span class="nw">Nampak untung.</span></p>
+    ${ingotSVG()}
+    <ul class="feat3">
+      <li><span class="fi">${ico('bell')}</span>Peringatan<br>hari gaji</li>
+      <li><span class="fi">${ico('target')}</span>Matlamat<br>& kalkulator</li>
+      <li><span class="fi">${ico('chart')}</span>Rekod<br>& untung</li>
+    </ul>
+    <button class="btn btn-wine btn-block" data-action="ob-next">Mula sekarang</button>
+    <button class="btn btn-line btn-block" data-action="demo-on">Lihat contoh dulu</button>
+    ${isStandalone()?'':`<div class="w-note"><b>Langkah pertama: pasang di skrin utama</b><span>Data anda tersimpan dalam ikon app itu. Pasang dulu, kemudian buka app dari ikon dan baru isi data.</span><button class="btn btn-line btn-block" data-action="pasang">Cara pasang</button></div>`}
+    <button class="w-link" data-action="pindah">Pernah guna app lama di claude.ai? Pindah data</button>
+    <p class="by">Bimbingan <b>${esc(MENTOR)}</b></p>
+  </section>`;
+  const steps=`<div class="steps" aria-label="Langkah ${OB.step} daripada 3">${[1,2,3].map(i=>`<i class="${i<=OB.step?'on':''}"></i>`).join('')}</div>`;
+  const err=`<p class="err" role="alert">${esc(OB.err)}</p>`;
+  let body='';
+  if(OB.step===1) body=`<p class="eyebrow">Langkah 1 daripada 3</p><h2 class="ob-title">Kenalkan diri anda</h2>
+    <div class="field"><label for="ob-name">Nama panggilan</label><input id="ob-name" type="text" maxlength="40" value="${esc(OB.name)}" placeholder="Contoh: Aisyah" autocomplete="given-name"></div>
+    <div class="field"><span class="eyebrow" style="margin-bottom:2px">Dah ada emas dalam Akaun Emas GAP?</span><div class="seg"><button type="button" data-action="ob-has" data-v="0" aria-pressed="${!OB.has}">Belum lagi</button><button type="button" data-action="ob-has" data-v="1" aria-pressed="${OB.has}">Dah ada</button></div></div>
+    ${OB.has?`<div class="row2"><div class="field"><label for="ob-grams">Baki emas (gram)</label><input id="ob-grams" type="text" inputmode="decimal" value="${esc(OB.grams)}" placeholder="Contoh: 12.5"></div><div class="field"><label for="ob-modal">Jumlah modal (RM)</label><input id="ob-modal" type="text" inputmode="decimal" value="${esc(OB.modal)}" placeholder="Contoh: 5,000"></div></div>
+    <div class="field"><label for="ob-since">Mula menyimpan sejak</label><input id="ob-since" type="date" value="${esc(OB.since||todayStr())}" max="${todayStr()}"></div>
+    <p class="hint">Semak baki gram dan jumlah pembelian dalam app Public Gold.</p>`:''}`;
+  if(OB.step===2){
+    const days=Array.from({length:31},(_,i)=>i+1);const times=[];for(let h=6;h<=22;h++){times.push(pad(h)+':00');if(h<22) times.push(pad(h)+':30');}
+    body=`<p class="eyebrow">Langkah 2 daripada 3</p><h2 class="ob-title">Bila nak diingatkan?</h2><p class="muted">Pilih tarikh yang dekat dengan hari gaji.</p>
+    <div class="row2"><div class="field"><label for="ob-day">Tarikh simpanan</label><select id="ob-day">${days.map(d=>`<option value="${d}"${d===OB.day?' selected':''}>${d} haribulan</option>`).join('')}</select></div>
+    <div class="field"><label for="ob-time">Masa peringatan</label><select id="ob-time">${times.map(t=>`<option value="${t}"${t===OB.time?' selected':''}>${timeLabel(t)}</option>`).join('')}</select></div></div>
+    <div class="field"><label for="ob-amount">Jumlah topup sebulan (RM)</label><input id="ob-amount" type="text" inputmode="decimal" value="${esc(OB.amount)}"></div>
+    <p class="hint">Lepas siap, buka tab Peringatan untuk tambah ke kalendar telefon.</p>`;
+  }
+  if(OB.step===3) body=`<p class="eyebrow">Langkah 3 daripada 3</p><h2 class="ob-title">Apa matlamat simpanan emas anda?</h2>
+    <div class="calc">${calcInner(true)}</div>`;
+  const back=`<button class="btn btn-line" data-action="ob-back">Kembali</button>`;
+  const next=OB.step<3?`<button class="btn btn-wine" data-action="ob-next">Seterusnya</button>`:`<button class="btn btn-wine" data-action="ob-finish" data-goal="1"${calcTarget().g>0?'':' disabled'}>Simpan & mula</button>`;
+  return `<div class="brand">${'<svg viewBox="0 0 240 150" aria-hidden="true"><polygon points="58,40 182,40 214,124 26,124" fill="#D9AE4E"/><polygon points="70,18 170,18 182,40 58,40" fill="#F2DC98"/></svg>'}Tabung Emas</div>
+  <section class="card"><div class="card-body">${steps}${body}${err}<div class="btn-row">${back}${next}</div>
+  ${OB.step===3?`<button class="btn-text" style="color:var(--ink-2)" data-action="ob-finish" data-goal="0">Langkau, tetapkan matlamat kemudian</button>`:''}</div></section>`;
+}
+function obValidate(){
+  OB.err='';
+  if(OB.step===1&&OB.has){
+    const g=parseNum(OB.grams),m=parseNum(OB.modal);
+    if(!(g>0)) OB.err='Masukkan baki emas dalam gram, contohnya 12.5.';
+    else if(!(m>0)) OB.err='Masukkan jumlah modal dalam RM.';
+    else if(OB.since&&OB.since>todayStr()) OB.err='Tarikh tak boleh selepas hari ini.';
+  }
+  if(OB.step===2&&!(parseNum(OB.amount)>=0)) OB.err='Masukkan jumlah topup sebulan dalam RM.';
+  return !OB.err;
+}
+function finishOnboarding(withGoal){
+  REAL.name=OB.name.trim().slice(0,40);
+  REAL.reminder={day:OB.day,time:OB.time,amount:Math.max(0,parseNum(OB.amount)||0)};
+  if(OB.has){
+    const g=parseNum(OB.grams),m=parseNum(OB.modal);
+    if(g>0&&m>0) REAL.records.push({id:newId(),date:OB.since||todayStr(),rm:r2(m),price:r2(m/g),grams:r4(g),goalId:null,note:'Baki emas sedia ada',kind:'awal'});
+  }
+  if(withGoal) addGoalFromCalc(REAL);
+  REAL.onboarded=true;
+  S=REAL;
+  OB.step=0;
+  if(location.hash!=='#utama') location.hash='#utama';
+  save();
+  window.scrollTo(0,0);
+  toast('Selamat datang ke Tabung Emas');
+}
+
+/* ---------- calculator ---------- */
+function calcInner(inOb){
+  const lain=CALC.preset==='lain';
+  return `${inOb?'':`<h2 class="calc-title" id="sheet-h">Kalkulator Matlamat Emas</h2><p class="calc-sub">Berapa gram sebulan untuk capai matlamat anda?</p>`}
+  <div class="pricebox"><span>Harga GAP 1g hari ini</span><b>${rmP(S.price.value)}</b></div>
+  <p class="eyebrow">Pilih matlamat</p>
+  <div class="presets">${PRESETS.map(p=>`<button type="button" class="preset" data-action="calc-preset" data-key="${p.key}" aria-pressed="${CALC.preset===p.key}"><span>${p.name}</span><b${p.key==='lain'?' id="lain-g"':''}>${p.key==='lain'?(parseNum(CALC.cg)>0?gShort(parseNum(CALC.cg)):'0g'):gShort(p.g)}</b></button>`).join('')}</div>
+  ${lain?`<div class="row2"><div class="field"><label for="calc-cname">Nama matlamat</label><input id="calc-cname" type="text" maxlength="40" value="${esc(CALC.cname)}" placeholder="Contoh: 1kg 1 keluarga"></div><div class="field"><label for="calc-cg">Sasaran (gram)</label><input id="calc-cg" type="text" inputmode="decimal" value="${esc(CALC.cg)}" placeholder="Contoh: 1000"></div></div>`:''}
+  <div class="tempoh"><span class="eyebrow">Tempoh</span><b id="calc-years-label">${CALC.years} tahun</b></div>
+  <input type="range" id="calc-years" min="1" max="25" step="1" value="${CALC.years}" aria-label="Tempoh dalam tahun">
+  <div id="calc-result" class="calc">${calcResultHTML(inOb)}</div>`;
+}
+function calcResultHTML(inOb){
+  const r=calcResult();
+  if(!(r.t.g>0)) return `<div class="result"><p class="r-title">Masukkan sasaran gram untuk kira</p></div>`;
+  return `<div class="result" aria-live="polite"><p class="r-title">${esc(r.t.name)} · ${gShort(r.t.g)} · ${CALC.years} tahun</p>
+    <div class="r-inner"><p class="r-k">Gram sebulan</p><p class="r-v">${gr(r.per,2)}g</p><p class="r-s">≈ ${rm(r.perRM,0)} sebulan pada harga hari ini</p></div></div>
+  <p class="eyebrow">Progress setiap tahun</p>
+  <div class="yrs">${r.rows.map((g,i)=>`<div class="row"><span>Tahun ${i+1}</span><div class="bar"><i style="width:${(g/r.t.g*100).toFixed(1)}%"></i></div><b>${gr(g,2)}g</b></div>`).join('')}</div>
+  <p class="fine">Anggaran ikut harga hari ini (jumlah ${rm(r.total,0)}). Harga emas berubah, jadi RM sebenar setiap bulan mungkin berbeza.</p>
+  ${inOb?'':`<button class="btn btn-wine btn-block" data-action="calc-save">${ico('target')} Jadikan matlamat saya</button>`}`;
+}
+function addGoalFromCalc(st){
+  const t=calcTarget();
+  if(!(t.g>0)) return null;
+  const g={id:newId(),key:t.key,name:t.name,grams:r4(t.g),years:CALC.years,start:todayStr()};
+  const firstGoal=!st.goals.length;
+  st.goals.push(g);
+  if(!st.mainGoalId) st.mainGoalId=g.id;
+  if(firstGoal) st.records.forEach(r=>{if(!r.goalId) r.goalId=g.id;});
+  return g;
+}
+function refreshCalcResult(){
+  const box=$('#calc-result');if(box) box.innerHTML=calcResultHTML(!SHEET);
+  const lab=$('#calc-years-label');if(lab) lab.textContent=CALC.years+' tahun';
+  const lg=$('#lain-g');if(lg) lg.textContent=parseNum(CALC.cg)>0?gShort(parseNum(CALC.cg)):'0g';
+  const fin=document.querySelector('[data-action="ob-finish"][data-goal="1"]');if(fin) fin.disabled=!(calcTarget().g>0);
+}
+
+/* ---------- sheets ---------- */
+function salePreview(){
+  const f=FORM,L=available(isDate(f.date)?f.date:todayStr(),f.id);
+  const g=parseNum(f.grams),a=parseNum(f.rm);
+  let h=`<p>Emas ada pada tarikh ini: <b>${gr(L.grams)} g</b> · kos purata <b>${rm(L.avg)}/g</b></p>`;
+  if(g>0&&a>0&&L.grams>0){
+    const cs=Math.min(g,L.grams)*L.avg,pr=a-cs;
+    h+=`<p>Kos emas yang dijual: ${rm(cs)}</p><p class="${pr>=0?'up':'down'}"><b>${pr>=0?'Untung':'Rugi'} jualan: ${rm(Math.abs(pr))}</b></p><p>Kos purata emas yang tinggal kekal <b>${rm(L.avg)}/g</b>.</p>`;
+  }
+  return h;
+}
+function sheetJual(){
+  const f=FORM;
+  const goals=S.goals.map(g=>`<option value="${esc(g.id)}"${g.id===f.goalId?' selected':''}>${esc(g.name)}</option>`).join('');
+  return `<h2 class="sheet-title" id="sheet-h">${f.id?'Ubah rekod jualan':'Rekod jualan'}</h2>
+  <p class="sheet-sub">Bila anda jual balik emas GAP kepada Public Gold, rekod di sini.</p>
+  ${f.id?'':kindSeg()}
+  <form id="f-form" novalidate>
+    <div class="field"><label for="f-date">Tarikh jual</label><input type="date" id="f-date" value="${esc(f.date)}" max="${todayStr()}"></div>
+    <div class="field"><label for="f-grams">Emas dijual (gram)</label><input id="f-grams" type="text" inputmode="decimal" value="${esc(f.grams)}" placeholder="Contoh: 5"><button type="button" class="pc-toggle" data-action="sell-all">Jual semua emas yang ada</button></div>
+    <div class="row2"><div class="field"><label for="f-price">Harga jual 1g (RM)</label><input id="f-price" type="text" inputmode="decimal" value="${esc(f.price)}" placeholder="Contoh: 560"></div><div class="field"><label for="f-rm">Jumlah diterima (RM)</label><input id="f-rm" type="text" inputmode="decimal" value="${esc(f.rm)}"></div></div>
+    <p class="hint">Guna harga jual balik pada hari jual. Jumlah diterima dikira automatik (gram × harga), boleh ubah ikut resit.</p>
+    <div class="salebox" id="f-sale" aria-live="polite">${salePreview()}</div>
+    ${S.goals.length?`<div class="field"><label for="f-goal">Ambil dari matlamat</label><select id="f-goal"><option value="">Tiada matlamat khusus</option>${goals}</select></div>`:''}
+    <div class="field"><label for="f-note">Nota (pilihan)</label><input id="f-note" type="text" maxlength="80" value="${esc(f.note)}" placeholder="Contoh: yuran sekolah anak"></div>
+    <p class="err" id="f-err" role="alert"></p>
+    <button class="btn btn-wine btn-block" type="submit">${ico('check')} Simpan jualan</button>
+    ${f.id?(f.confirmDel?`<div class="confirm"><p>Padam rekod jualan ini?</p><div class="btn-row"><button type="button" class="btn btn-danger" data-action="rec-del-yes">Ya, padam</button><button type="button" class="btn btn-line" data-action="rec-del-no">Batal</button></div></div>`:`<button type="button" class="btn-text" data-action="rec-del">Padam rekod</button>`):''}
+  </form>`;
+}
+function kindSeg(){return `<div class="seg" role="group" aria-label="Jenis rekod"><button type="button" data-action="form-kind" data-k="beli" aria-pressed="${FORM.kind==='beli'}">Simpan (beli)</button><button type="button" data-action="form-kind" data-k="jual" aria-pressed="${FORM.kind==='jual'}">Jual</button></div>`;}
+function sheetRekod(){
+  if(FORM.kind==='jual') return sheetJual();
+  const f=FORM,awal=f.kind==='awal';
+  const goals=S.goals.map(g=>`<option value="${esc(g.id)}"${g.id===f.goalId?' selected':''}>${esc(g.name)}</option>`).join('');
+  const avg=awal&&parseNum(f.grams)>0&&parseNum(f.rm)>0?rm(parseNum(f.rm)/parseNum(f.grams))+'/g':'–';
+  return `<h2 class="sheet-title" id="sheet-h">${awal?'Baki emas sedia ada':f.id?'Ubah rekod':'Rekod simpanan'}</h2>
+  <p class="sheet-sub">${awal?'Emas yang dah ada sebelum mula guna app ini.':'Lepas topup Akaun Emas GAP, isi di sini. Ikut gram dalam penyata GAP kalau ada.'}</p>
+  ${awal||f.id?'':kindSeg()}
+  <form id="f-form" novalidate>
+    <div class="field"><label for="f-date">${awal?'Mula menyimpan sejak':'Tarikh topup'}</label><input type="date" id="f-date" value="${esc(f.date)}" max="${todayStr()}"></div>
+    ${awal?`<div class="row2"><div class="field"><label for="f-grams">Baki emas (gram)</label><input id="f-grams" type="text" inputmode="decimal" value="${esc(f.grams)}"></div><div class="field"><label for="f-rm">Jumlah modal (RM)</label><input id="f-rm" type="text" inputmode="decimal" value="${esc(f.rm)}"></div></div>
+    <p class="hint">Kos purata: <b id="f-avg">${avg}</b></p>`:
+    `<div class="row2"><div class="field"><label for="f-rm">Jumlah topup (RM)</label><input id="f-rm" type="text" inputmode="decimal" value="${esc(f.rm)}"></div><div class="field"><label for="f-price">Harga GAP 1g (RM)</label><input id="f-price" type="text" inputmode="decimal" value="${esc(f.price)}"></div></div>
+    <div class="field"><label for="f-grams">Emas diperoleh (gram)</label><input id="f-grams" type="text" inputmode="decimal" value="${esc(f.grams)}"><small class="hint" id="f-hint">${f.gramsTouched?'Diisi ikut penyata. Kosongkan untuk kira semula.':'Dikira automatik: RM ÷ harga. Boleh ubah ikut penyata GAP.'}</small></div>`}
+    ${S.goals.length?`<div class="field"><label for="f-goal">Untuk matlamat</label><select id="f-goal"><option value="">Tiada matlamat khusus</option>${goals}</select></div>`:''}
+    ${awal?'':`<div class="field"><label for="f-note">Nota (pilihan)</label><input id="f-note" type="text" maxlength="80" value="${esc(f.note)}" placeholder="Contoh: bonus tahunan"></div>`}
+    <p class="err" id="f-err" role="alert"></p>
+    <button class="btn btn-wine btn-block" type="submit">${ico('check')} Simpan rekod</button>
+    ${f.id?(f.confirmDel?`<div class="confirm"><p>Padam rekod ini?</p><div class="btn-row"><button type="button" class="btn btn-danger" data-action="rec-del-yes">Ya, padam</button><button type="button" class="btn btn-line" data-action="rec-del-no">Batal</button></div></div>`:`<button type="button" class="btn-text" data-action="rec-del">Padam rekod</button>`):''}
+  </form>`;
+}
+function sheetHarga(){
+  const p=PRICE_FORM;
+  const hist=[...S.priceHistory].reverse().slice(0,5);
+  return `<h2 class="sheet-title" id="sheet-h">Kemas kini harga GAP</h2>
+  <p class="sheet-sub">Harga sekarang dalam app: <b>${rmP(S.price.value)}/g</b>, ${priceSrc()}.</p>
+  <div class="pc-info">${priceSteps(true)}</div>
+  <a class="btn btn-ghost btn-block" href="${PG_URL}" target="_blank" rel="noopener">Buka laman Public Gold</a>
+  <form id="p-form" novalidate>
+    <div class="field"><label for="p-val">Harga GAP 1 gram hari ini (RM)</label><input id="p-val" class="bigin" type="text" inputmode="decimal" value="${esc(p.value)}"><small class="hint">Contoh: kalau tertulis “RM574 = 1.0000 gram”, taip 574.</small></div>
+    <div class="field"><label for="p-date">Tarikh harga</label><input id="p-date" type="date" value="${esc(p.date)}" max="${todayStr()}"></div>
+    ${CLOUD.owner&&!DEMO?'<p class="hint">Anda pemilik app ini: harga ini juga dikongsi kepada semua penyimpan yang buka app.</p>':''}
+    <p class="err" id="p-err" role="alert"></p>
+    <button class="btn btn-wine btn-block" type="submit">${ico('check')} Simpan harga</button>
+  </form>
+  ${hist.length?`<div><p class="eyebrow" style="margin-bottom:6px">Harga yang direkod</p><dl class="facts">${hist.map(h=>`<div><dt>${fmtDate(h.d)}</dt><dd>${rmP(h.p)}/g</dd></div>`).join('')}</dl></div>`:''}`;
+}
+function renderSheet(){
+  const root=$('#sheet');
+  if(!SHEET){root.innerHTML='';root.hidden=true;document.body.classList.remove('locked');return;}
+  const old=root.querySelector('.sheet');const scroll=old?old.scrollTop:0;
+  let body='';
+  if(SHEET==='rekod') body=sheetRekod();
+  else if(SHEET==='kalkulator') body=`<div class="calc">${calcInner(false)}</div>`;
+  else if(SHEET==='harga') body=sheetHarga();
+  else if(SHEET==='pasang') body=sheetPasang();
+  else if(SHEET==='pindah') body=sheetPindah();
+  root.hidden=false;
+  root.innerHTML=`<div class="scrim" data-action="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-h" tabindex="-1"><button class="sheet-x" data-action="close" aria-label="Tutup">${ico('x')}</button>${body}</div></div>`;
+  const sh=root.querySelector('.sheet');sh.scrollTop=scroll;
+  document.body.classList.add('locked');
+  return sh;
+}
+function openSheet(name){SHEET=name;const sh=renderSheet();if(sh) setTimeout(()=>sh.focus({preventScroll:true}),20);}
+function closeSheet(silent){
+  const was=SHEET;
+  SHEET=null;FORM=null;PRICE_FORM=null;renderSheet();
+  if(HASH_SHEETS.includes(was)&&location.hash==='#'+was&&!silent) location.hash='#'+VIEW;
+}
+function sheetPindah(){
+  const p=PASTE.pending;
+  return `<h2 class="sheet-title" id="sheet-h">Pindah atau pulihkan data</h2>
+  <p class="sheet-sub">Untuk yang pernah guna Tabung Emas di claude.ai, atau yang ada data sandaran dalam bentuk teks.</p>
+  <ol class="steps-list">
+    <li>Dalam app lama, tekan <b>Salin data saya</b> (kotak di bahagian atas).</li>
+    <li>Kembali ke sini, tekan lama dalam kotak di bawah, kemudian pilih <b>Tampal</b>.</li>
+    <li>Tekan <b>Pulihkan data</b>.</li>
+  </ol>
+  <div class="field"><label for="paste-in">Data sandaran</label><textarea id="paste-in" placeholder="Tampal data di sini">${esc(PASTE.text)}</textarea></div>
+  <p class="err" role="alert">${esc(PASTE.err)}</p>
+  ${p?`<div class="confirm"><p>Pulihkan ${p.records.length} rekod dan ${p.goals.length} matlamat? Data dalam app ini akan diganti.</p><div class="btn-row"><button class="btn btn-danger" data-action="paste-yes">Ya, pulihkan</button><button class="btn btn-line" data-action="paste-no">Batal</button></div></div>`:
+  `<button class="btn btn-wine btn-block" data-action="paste-go">${ico('check')} Pulihkan data</button>`}`;
+}
+function sheetPasang(){
+  const os=PASANG_OS;
+  return `<h2 class="sheet-title" id="sheet-h">Pasang di skrin utama</h2>
+  <p class="sheet-sub">Pasang dulu, baru isi data. Selepas itu, sentiasa buka Tabung Emas dari ikon di skrin utama.</p>
+  <div class="seg" role="group" aria-label="Jenis telefon"><button type="button" data-action="pasang-os" data-os="iphone" aria-pressed="${os==='iphone'}">iPhone</button><button type="button" data-action="pasang-os" data-os="android" aria-pressed="${os==='android'}">Android</button></div>
+  <img class="guide" src="tabung-emas-pasang-${os}.png" width="1080" height="1350" alt="${esc(PASANG_ALT[os])}">`;
+}
+function openRecord(id,kind){
+  const r=id?S.records.find(x=>x.id===id):null;
+  if(r) FORM={...r,rm:String(r.rm),price:String(r.price),grams:String(r.grams),goalId:r.goalId||'',note:r.note||'',gramsTouched:true,rmTouched:true,confirmDel:false};
+  else{
+    FORM=newForm(kind||'beli');
+    if(FORM.kind==='beli') FORM.grams=autoGrams();
+  }
+  openSheet('rekod');
+}
+function newForm(kind,date){
+  if(kind==='jual') return {date:date||todayStr(),rm:'',price:'',grams:'',rmTouched:false,goalId:S.mainGoalId||'',note:'',kind:'jual',confirmDel:false};
+  return {date:date||todayStr(),rm:kind==='awal'?'':String(S.reminder.amount||''),price:String(S.price.value),grams:'',gramsTouched:false,goalId:S.mainGoalId||'',note:'',kind,confirmDel:false};
+}
+function autoGrams(){const a=parseNum(FORM.rm),p=parseNum(FORM.price);return a>0&&p>0?(a/p).toFixed(4):'';}
+function submitSale(){
+  const f=FORM,err=$('#f-err');
+  const g=parseNum(f.grams),p=parseNum(f.price),a=parseNum(f.rm);
+  let msg='';
+  if(!isDate(f.date)) msg='Pilih tarikh.';
+  else if(f.date>todayStr()) msg='Tarikh tak boleh selepas hari ini.';
+  else if(!(g>0)) msg='Masukkan berat emas yang dijual (gram).';
+  else if(!(p>0)) msg='Masukkan harga jual 1g.';
+  else if(!(a>0)) msg='Masukkan jumlah diterima (RM).';
+  else{const L=available(f.date,f.id);if(g>L.grams+1e-6) msg=`Emas pada tarikh ini cuma ${gr(L.grams)} g. Kurangkan gram yang dijual.`;}
+  if(msg){err.textContent=msg;return;}
+  const rec={id:f.id||newId(),t:f.t||Date.now(),date:f.date,rm:r2(a),price:r2(p),grams:r4(g),goalId:f.goalId||null,note:String(f.note||'').trim().slice(0,80),kind:'jual'};
+  const i=S.records.findIndex(x=>x.id===rec.id);
+  if(i>=0) S.records[i]=rec; else S.records.push(rec);
+  closeSheet();save();
+  toast(DEMO?'Mod contoh: jualan tidak disimpan':'Jualan direkod');
+}
+function submitRecord(){
+  if(FORM.kind==='jual') return submitSale();
+  const f=FORM,awal=f.kind==='awal',err=$('#f-err');
+  const a=parseNum(f.rm),g=parseNum(f.grams);
+  let p=awal?(g>0?a/g:NaN):parseNum(f.price);
+  let msg='';
+  if(!isDate(f.date)) msg='Pilih tarikh.';
+  else if(f.date>todayStr()) msg='Tarikh tak boleh selepas hari ini.';
+  else if(!(a>0)) msg=awal?'Masukkan jumlah modal dalam RM.':'Masukkan jumlah topup dalam RM.';
+  else if(!awal&&!(p>0)) msg='Masukkan harga GAP 1g.';
+  else if(!(g>0)) msg='Masukkan berat emas dalam gram.';
+  if(msg){err.textContent=msg;return;}
+  const rec={id:f.id||newId(),t:f.t||Date.now(),date:f.date,rm:r2(a),price:r2(p),grams:r4(g),goalId:f.goalId||null,note:awal?'Baki emas sedia ada':String(f.note||'').trim().slice(0,80),kind:awal?'awal':'beli'};
+  const i=S.records.findIndex(x=>x.id===rec.id);
+  if(i>=0) S.records[i]=rec; else S.records.push(rec);
+  closeSheet();save();
+  toast(DEMO?'Mod contoh: rekod tidak disimpan':'Rekod disimpan');
+}
+function submitPrice(){
+  const v=parseNum(PRICE_FORM.value),d=PRICE_FORM.date,err=$('#p-err');
+  if(!(v>0)){err.textContent='Masukkan harga 1g dalam RM.';return;}
+  if(!isDate(d)||d>todayStr()){err.textContent='Pilih tarikh hari ini atau sebelumnya.';return;}
+  const val=r2(v);
+  upsertHistory(S,d,val);
+  const now=Date.now();
+  if(d>=S.price.date) S.price={value:val,date:d,at:now,src:'manual'};
+  if(CLOUD.owner&&!DEMO&&CLOUD.priceRef&&d>=S.price.date) CLOUD.priceRef.set({value:val,date:d,updatedAt:now,src:'manual'}).catch(()=>{});
+  closeSheet();save();toast('Harga dikemas kini');
+}
+
+/* ---------- chart ---------- */
+function niceScale(max,ticks){
+  const raw=max/ticks,mag=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/mag;
+  const step=(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*mag;
+  return {step,top:step*Math.max(1,Math.ceil(max/step))};
+}
+function axisRM(v){
+  if(v>=1e6) return 'RM'+(+(v/1e6).toFixed(2))+'J';
+  if(v>=1000) return 'RM'+(+(v/1000).toFixed(1))+'K';
+  return 'RM'+Math.round(v);
+}
+let chartRO=null;
+function mountChart(){
+  const host=$('#chart');if(!host) return;
+  const all=monthlySeries();
+  const p=PERIODS.find(x=>x.k===PERIOD);
+  const data=p&&p.months?all.slice(-(p.months+1)):all;
+  const draw=()=>drawChart(host,data);
+  draw();
+  if(chartRO) chartRO.disconnect();
+  if(window.ResizeObserver){let last=host.clientWidth;chartRO=new ResizeObserver(()=>{if(Math.abs(host.clientWidth-last)>4){last=host.clientWidth;requestAnimationFrame(draw);}});chartRO.observe(host);}
+}
+let CHART_SEL=null;
+function drawChart(host,data){
+  if(!data.length){host.innerHTML='';return;}
+  const W=Math.max(260,host.clientWidth||320),H=170,m={l:48,r:12,t:12,b:26},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const max=Math.max(1,...data.map(d=>Math.max(d.value,d.modal)));
+  const {step,top}=niceScale(max,4);
+  const n=data.length;
+  const X=i=>m.l+(n===1?iw/2:i*iw/(n-1));
+  const Y=v=>m.t+ih-(v/top)*ih;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Graf nilai emas berbanding modal, ${n} bulan">`;
+  for(let v=0;v<=top+1e-6;v+=step){const y=Y(v).toFixed(1);s+=`<line class="grid${v===0?' base':''}" x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}"/><text class="ax" x="${m.l-8}" y="${(+y+4).toFixed(1)}" text-anchor="end">${axisRM(v)}</text>`;}
+  const idx=n===1?[0]:[...new Set([0,Math.round((n-1)/3),Math.round(2*(n-1)/3),n-1])];
+  idx.forEach(i=>{s+=`<text class="ax" x="${X(i).toFixed(1)}" y="${H-6}" text-anchor="${n===1?'middle':i===0?'start':i===n-1?'end':'middle'}">${MON[data[i].m]} ${String(data[i].y).slice(2)}</text>`;});
+  const pv=data.map((d,i)=>`${X(i).toFixed(1)},${Y(d.value).toFixed(1)}`),pm=data.map((d,i)=>`${X(i).toFixed(1)},${Y(d.modal).toFixed(1)}`);
+  if(n>1){
+    s+=`<path class="area" d="M${X(0).toFixed(1)},${Y(0).toFixed(1)} L${pv.join(' L')} L${X(n-1).toFixed(1)},${Y(0).toFixed(1)} Z"/>`;
+    s+=`<polyline class="ln-modal" points="${pm.join(' ')}"/><polyline class="ln-nilai" points="${pv.join(' ')}"/>`;
+  }
+  const L=data[n-1],xe=X(n-1),yv=Y(L.value),ym=Y(L.modal);
+  s+=`<circle class="dot-modal" cx="${xe.toFixed(1)}" cy="${ym.toFixed(1)}" r="4.5"/><circle class="dot-nilai" cx="${xe.toFixed(1)}" cy="${yv.toFixed(1)}" r="4.5"/>`;
+  const vAbove=L.value>=L.modal;
+  let lv=vAbove?yv-11:yv+19,lm=vAbove?ym+19:ym-11;
+  if(Math.abs(lv-lm)<15){if(vAbove){lv=Math.min(lv,lm-15);}else{lm=Math.min(lm,lv-15);}}
+  const clampY=y=>Math.max(m.t+10,Math.min(m.t+ih-4,y));
+  const lx=n===1?xe+10:xe-10,anchor=n===1?'start':'end';
+  s+=`<text class="lab" x="${lx.toFixed(1)}" y="${clampY(lv).toFixed(1)}" text-anchor="${anchor}">Nilai</text><text class="lab" x="${lx.toFixed(1)}" y="${clampY(lm).toFixed(1)}" text-anchor="${anchor}">Modal</text>`;
+  s+=`<line class="xhair" id="xh" x1="0" x2="0" y1="${m.t}" y2="${m.t+ih}"/><circle id="hm" class="dot-modal" r="5"/><circle id="hv" class="dot-nilai" r="5"/>`;
+  /* The whole drawing, axis labels included, takes the tap; the slider below steps month by month. */
+  s+=`<rect class="hit" x="0" y="0" width="${W}" height="${H}"/></svg>`;
+  const sel=CHART_SEL==null||CHART_SEL>n-1?n-1:CHART_SEL;
+  host.innerHTML=`<div class="readout" id="ro" aria-live="polite"></div>${s}${n>1?`<input type="range" class="scrub" id="chart-scrub" min="0" max="${n-1}" step="1" value="${sel}" aria-label="Pilih bulan" style="margin-left:${m.l-10}px;width:${iw+20}px">`:''}`;
+  const svg=host.querySelector('svg'),hit=svg.querySelector('.hit'),xh=svg.querySelector('#xh'),hv=svg.querySelector('#hv'),hm=svg.querySelector('#hm'),ro=host.querySelector('#ro'),scrub=host.querySelector('#chart-scrub');
+  const show=i=>{
+    CHART_SEL=i===n-1?null:i;
+    const d=data[i],x=X(i),g=d.value-d.modal,p=d.modal>0?(d.value/d.modal-1)*100:0;
+    xh.setAttribute('x1',x);xh.setAttribute('x2',x);
+    hv.setAttribute('cx',x);hv.setAttribute('cy',Y(d.value));
+    hm.setAttribute('cx',x);hm.setAttribute('cy',Y(d.modal));
+    ro.innerHTML=`<b class="ro-m">${MONTHS[d.m]} ${d.y}${i===n-1?' · terkini':''}</b><span><i style="background:var(--s-nilai)"></i>Nilai <b>${rm(d.value,0)}</b></span><span><i class="dash"></i>Modal <b>${rm(d.modal,0)}</b></span><span class="${g>=0?'up':'down'}">${g>=0?'Untung':'Rugi'} <b>${rm(Math.abs(g),0)}</b> (${pctTxt(p)})</span>`;
+    if(scrub&&+scrub.value!==i) scrub.value=i;
+  };
+  const pick=e=>{const b=svg.getBoundingClientRect();const x=(e.clientX-b.left)*(W/b.width);const i=n===1?0:Math.round((x-m.l)/iw*(n-1));show(Math.max(0,Math.min(n-1,i)));};
+  hit.addEventListener('pointerdown',pick);
+  hit.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons) pick(e);});
+  if(scrub) scrub.addEventListener('input',()=>show(+scrub.value));
+  show(sel);
+}
+
+/* ---------- reminder links ---------- */
+function gcalUrl(){
+  const r=S.reminder,nd=nextDue();
+  const [hh,mm]=r.time.split(':').map(Number);
+  const st=new Date(nd.getFullYear(),nd.getMonth(),nd.getDate(),hh,mm);
+  const en=new Date(st.getTime()+15*60000);
+  const f=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+  const rule=r.day<=28?`RRULE:FREQ=MONTHLY;BYMONTHDAY=${r.day}`:`RRULE:FREQ=MONTHLY;BYMONTHDAY=${Array.from({length:r.day-27},(_,i)=>28+i).join(',')};BYSETPOS=-1`;
+  const q=new URLSearchParams({action:'TEMPLATE',text:`Simpan emas: topup ${rm(r.amount,0)} ke Akaun Emas GAP`,dates:`${f(st)}/${f(en)}`,ctz:'Asia/Kuala_Lumpur',details:'Masa topup Akaun Emas GAP. Lepas topup, rekod dalam app Tabung Emas.',recur:rule});
+  return 'https://calendar.google.com/calendar/render?'+q.toString();
+}
+
+/* ---------- backup ---------- */
+function backupText(){return JSON.stringify({app:'tabung-emas',v:1,exportedAt:new Date().toISOString(),state:REAL},null,2);}
+function markBackup(){if(DEMO) return;REAL.lastBackup=todayStr();save();}
+async function exportBackup(){
+  const data=backupText(),name=`tabung-emas-sandaran-${todayStr()}.json`;
+  try{
+    const file=new File([data],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'Sandaran Tabung Emas'});
+      markBackup();toast('Sandaran disimpan. Simpan dalam Fail atau hantar ke WhatsApp sendiri.');return;
+    }
+  }catch(e){if(e&&e.name==='AbortError') return;}
+  try{
+    const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+    const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),5000);
+    markBackup();toast('Fail sandaran dimuat turun');return;
+  }catch(e){}
+  BACKUP_TEXT=data;render();
+}
+/* Parse a backup from a file or pasted text: the new {app,v,state} shape or a bare state. */
+function parseBackup(text){
+  const o=JSON.parse(String(text).trim());
+  const st=normalize(o&&o.state?o.state:o);
+  if(!st.records.length&&!st.goals.length) throw new Error('empty');
+  st.onboarded=true;
+  return st;
+}
+function applyImport(st){
+  REAL=st;S=REAL;DEMO=false;IMPORT_PENDING=null;PASTE={text:'',err:'',pending:null};
+  SHEET=null;renderSheet();
+  if(location.hash!=='#utama') location.hash='#utama';
+  save();window.scrollTo(0,0);toast('Data dipulihkan');
+}
+function readImport(file){
+  const fr=new FileReader();
+  fr.onload=()=>{
+    try{
+      IMPORT_PENDING=parseBackup(fr.result);render();
+    }catch(e){toast('Fail ini bukan sandaran Tabung Emas.');}
+  };
+  fr.onerror=()=>toast('Tak dapat baca fail.');
+  fr.readAsText(file);
+}
+
+/* ---------- render & routing ---------- */
+const VIEWFN={utama:vUtama,rekod:vRekod,matlamat:vMatlamat,hasil:vHasil,peringatan:vPeringatan};
+const TABS=[['utama','Utama','home'],['rekod','Rekod','book'],['matlamat','Matlamat','target'],['hasil','Hasil','chart'],['peringatan','Peringatan','bell']];
+function render(){
+  const app=$('#app'),nav=$('#nav');
+  const active=document.activeElement&&document.activeElement.id&&app.contains(document.activeElement)?document.activeElement.id:null;
+  document.documentElement.classList.toggle('bright',!S.onboarded&&!DEMO&&OB.step===0);
+  if(!S.onboarded&&!DEMO){app.innerHTML=vWelcome();app.classList.add('no-nav');nav.hidden=true;}
+  else{
+    app.classList.remove('no-nav');nav.hidden=false;
+    app.innerHTML=VIEWFN[VIEW]();
+    $('#nav-in').innerHTML=TABS.map(([k,l,ic])=>`<button data-action="tab" data-v="${k}"${k===VIEW?' aria-current="page"':''}>${ico(ic)}<span>${l}</span></button>`).join('');
+    if(VIEW==='hasil') mountChart();
+  }
+  if(active){const el=document.getElementById(active);if(el&&el.focus&&el.tagName!=='BUTTON') el.focus({preventScroll:true});}
+}
+function route(){
+  const h=location.hash.replace(/^#/,'');
+  if(HASH_SHEETS.includes(h)){
+    if(SHEET!==h) openSheet(h);
+  }else{
+    VIEW=VIEWS.includes(h)?h:'utama';
+    if(HASH_SHEETS.includes(SHEET)){SHEET=null;renderSheet();}
+  }
+  render();
+}
+
+/* ---------- events ---------- */
+const ACTIONS={
+  tab:a=>{const v=a.dataset.v;if(location.hash==='#'+v) render(); else location.hash='#'+v;window.scrollTo(0,0);},
+  add:()=>openRecord(null,'beli'),
+  'add-awal':()=>openRecord(null,'awal'),
+  'add-jual':()=>openRecord(null,'jual'),
+  'form-kind':a=>{if(!FORM||FORM.id||FORM.kind===a.dataset.k) return;FORM=newForm(a.dataset.k,FORM.date);if(FORM.kind==='beli') FORM.grams=autoGrams();renderSheet();},
+  'sell-all':()=>{if(!FORM) return;const L=available(isDate(FORM.date)?FORM.date:todayStr(),FORM.id);FORM.grams=L.grams>0?L.grams.toFixed(4):'';const el=$('#f-grams');if(el) el.value=FORM.grams;syncForm('grams');},
+  edit:a=>openRecord(a.dataset.id),
+  calc:()=>{location.hash='#kalkulator';},
+  pasang:()=>{location.hash='#pasang';},
+  pindah:()=>{PASTE={text:'',err:'',pending:null};location.hash='#pindah';},
+  'paste-go':()=>{
+    try{const st=parseBackup(PASTE.text);
+      if(REAL.onboarded&&(REAL.records.length||REAL.goals.length)){PASTE.pending=st;PASTE.err='';renderSheet();return;}
+      applyImport(st);
+    }catch(e){PASTE.err='Data ini tak dapat dibaca. Pastikan anda tampal semua teks yang disalin dari app lama.';renderSheet();}
+  },
+  'paste-yes':()=>{if(PASTE.pending) applyImport(PASTE.pending);},
+  'paste-no':()=>{PASTE.pending=null;renderSheet();},
+  'copy-data':()=>{
+    const txt=backupText();
+    try{navigator.clipboard.writeText(txt).then(()=>{toast('Data disalin. Tampal dalam Notes atau WhatsApp sendiri.');markBackup();},()=>{BACKUP_TEXT=txt;render();});}catch(e){BACKUP_TEXT=txt;render();}
+  },
+  'pasang-os':a=>{PASANG_OS=a.dataset.os;renderSheet();},
+  close:()=>closeSheet(),
+  scrim:(a,e)=>{if(e.target===a) closeSheet();},
+  price:()=>{PRICE_FORM={value:String(S.price.value),date:todayStr()};openSheet('harga');},
+  period:a=>{PERIOD=a.dataset.p;CHART_SEL=null;render();},
+  'price-help':()=>{PRICE_HELP=!PRICE_HELP;render();},
+  'calc-preset':a=>{CALC.preset=a.dataset.key;if(SHEET==='kalkulator') renderSheet(); else render();},
+  'calc-save':()=>{
+    const g=addGoalFromCalc(S);
+    if(!g) return;
+    SHEET=null;renderSheet();save();
+    if(location.hash!=='#matlamat') location.hash='#matlamat';
+    toast(DEMO?'Mod contoh: matlamat tidak disimpan':'Matlamat disimpan');
+  },
+  'goal-main':a=>{S.mainGoalId=a.dataset.id;save();toast('Matlamat utama ditukar');},
+  'goal-del':a=>{CONFIRM={goal:a.dataset.id};render();},
+  'goal-del-yes':a=>{
+    const id=a.dataset.id;
+    S.goals=S.goals.filter(g=>g.id!==id);
+    S.records.forEach(r=>{if(r.goalId===id) r.goalId=null;});
+    if(S.mainGoalId===id) S.mainGoalId=S.goals[0]?S.goals[0].id:null;
+    CONFIRM={};save();toast('Matlamat dipadam');
+  },
+  'confirm-cancel':()=>{CONFIRM={};render();},
+  'rec-del':()=>{FORM.confirmDel=true;renderSheet();},
+  'rec-del-no':()=>{FORM.confirmDel=false;renderSheet();},
+  'rec-del-yes':()=>{S.records=S.records.filter(r=>r.id!==FORM.id);closeSheet();save();toast('Rekod dipadam');},
+  'copy-cal':()=>{
+    const r=S.reminder,txt=`Simpan emas, topup ${rm(r.amount,0)} ke Akaun Emas GAP`;
+    try{navigator.clipboard.writeText(txt).then(()=>toast('Tajuk disalin. Tampal dalam Kalendar.'),()=>toast('Tak dapat salin. Taip tajuk secara manual.'));}catch(e){toast('Tak dapat salin. Taip tajuk secara manual.');}
+  },
+  'copy-move':()=>{
+    const txt=JSON.stringify({app:'tabung-emas',v:1,exportedAt:new Date().toISOString(),state:REAL});
+    try{navigator.clipboard.writeText(txt).then(()=>toast('Data disalin. Sekarang tekan Buka app baru.'),()=>{MOVE_TEXT=txt;render();});}catch(e){MOVE_TEXT=txt;render();}
+  },
+  'copy-backup':()=>{
+    const ta=$('#bk');
+    try{navigator.clipboard.writeText(BACKUP_TEXT).then(()=>toast('Disalin'),()=>{ta.select();toast('Tekan Salin pada teks yang dipilih');});}catch(e){ta.select();}
+  },
+  export:()=>exportBackup(),
+  'import-yes':()=>{REAL=IMPORT_PENDING;S=REAL;IMPORT_PENDING=null;save();toast('Data dipulihkan');},
+  'import-no':()=>{IMPORT_PENDING=null;render();},
+  reset:()=>{CONFIRM={reset:true};render();},
+  'reset-yes':()=>{CONFIRM={};REAL=blankState();S=REAL;OB.step=0;save();window.scrollTo(0,0);toast('Semua data dipadam');},
+  'demo-on':()=>setDemo(true),
+  'demo-off':()=>setDemo(false),
+  'ob-has':a=>{OB.has=a.dataset.v==='1';OB.err='';render();},
+  'ob-next':()=>{if(OB.step>0&&!obValidate()){render();return;}OB.step++;OB.err='';render();window.scrollTo(0,0);},
+  'ob-back':()=>{OB.step=Math.max(0,OB.step-1);OB.err='';render();window.scrollTo(0,0);},
+  'ob-finish':a=>finishOnboarding(a.dataset.goal==='1')
+};
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-action]');
+  if(!a) return;
+  const fn=ACTIONS[a.dataset.action];
+  if(fn) fn(a,e);
+});
+const INPUTS={
+  'ob-name':v=>OB.name=v,'ob-grams':v=>OB.grams=v,'ob-modal':v=>OB.modal=v,'ob-since':v=>OB.since=v,'ob-amount':v=>OB.amount=v,
+  'paste-in':v=>{PASTE.text=v;},
+  'calc-years':v=>{CALC.years=Math.max(1,Math.min(25,parseInt(v,10)||1));refreshCalcResult();},
+  'calc-cname':v=>{CALC.cname=v;refreshCalcResult();},
+  'calc-cg':v=>{CALC.cg=v;refreshCalcResult();},
+  'f-date':v=>{FORM.date=v;},
+  'f-rm':v=>{FORM.rm=v;if(FORM.kind==='jual') FORM.rmTouched=v.trim()!=='';syncForm('rm');},
+  'f-price':v=>{FORM.price=v;syncForm('price');},
+  'f-grams':v=>{FORM.grams=v;if(FORM.kind==='beli') FORM.gramsTouched=v.trim()!=='';syncForm('grams');},
+  'f-note':v=>{FORM.note=v;},
+  'p-val':v=>{PRICE_FORM.value=v;},
+  'p-date':v=>{PRICE_FORM.date=v;}
+};
+function syncForm(src){
+  if(!FORM) return;
+  if(FORM.kind==='awal'){const g=parseNum(FORM.grams),a=parseNum(FORM.rm);const el=$('#f-avg');if(el) el.textContent=g>0&&a>0?rm(a/g)+'/g':'–';return;}
+  if(FORM.kind==='jual'){
+    if(!FORM.rmTouched&&src!=='rm'){const g=parseNum(FORM.grams),p=parseNum(FORM.price);FORM.rm=g>0&&p>0?(g*p).toFixed(2):'';const el=$('#f-rm');if(el) el.value=FORM.rm;}
+    const box=$('#f-sale');if(box) box.innerHTML=salePreview();
+    return;
+  }
+  if(!FORM.gramsTouched&&src!=='grams'){FORM.grams=autoGrams();const el=$('#f-grams');if(el) el.value=FORM.grams;}
+  const h=$('#f-hint');if(h) h.textContent=FORM.gramsTouched?'Diisi ikut penyata. Kosongkan untuk kira semula.':'Dikira automatik: RM ÷ harga. Boleh ubah ikut penyata GAP.';
+}
+document.addEventListener('input',e=>{const fn=INPUTS[e.target.id];if(fn) fn(e.target.value);});
+document.addEventListener('focusin',e=>{if(e.target.id==='p-val'&&e.target.select) e.target.select();});
+const CHANGES={
+  'ob-day':v=>OB.day=parseInt(v,10),'ob-time':v=>OB.time=v,
+  'f-goal':v=>{FORM.goalId=v;},
+  'f-date':v=>{FORM.date=v;if(FORM.kind==='jual') syncForm('date');},
+  'f-grams':v=>{if(!v.trim()&&FORM&&FORM.kind==='beli'){FORM.gramsTouched=false;syncForm();}},
+  'f-rm':v=>{if(!v.trim()&&FORM&&FORM.kind==='jual'){FORM.rmTouched=false;syncForm();}},
+  'r-day':v=>{S.reminder.day=parseInt(v,10);save();},
+  'r-time':v=>{S.reminder.time=v;save();},
+  'r-amt':v=>{const a=parseNum(v);if(a>=0){S.reminder.amount=r2(a);save();}else render();},
+  's-name':v=>{S.name=v.trim().slice(0,40);save();toast('Nama disimpan');},
+  imp:(v,el)=>{const f=el.files&&el.files[0];if(f) readImport(f);el.value='';}
+};
+document.addEventListener('change',e=>{const fn=CHANGES[e.target.id];if(fn) fn(e.target.value,e.target);});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.id==='f-form') submitRecord();
+  if(e.target.id==='p-form') submitPrice();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&SHEET) closeSheet();
+  if((e.key==='Enter'||e.key===' ')&&e.target.tagName==='LABEL'&&e.target.htmlFor){e.preventDefault();const t=document.getElementById(e.target.htmlFor);if(t) t.click();}
+});
+window.addEventListener('hashchange',route);
+
+async function fetchPrice(){
+  try{
+    const r=await fetch('harga.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) return;
+    const d=await r.json();
+    if(adoptPrice({value:d.value,date:d.date,updatedAt:d.at,src:d.src||'publicgold'})&&REAL.onboarded&&!DEMO) save(); else render();
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible') fetchPrice();});
+route();
+connect();
+fetchPrice();
+})();
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}</script>
+</body>
+</html>

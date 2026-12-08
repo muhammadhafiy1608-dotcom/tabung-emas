@@ -1,0 +1,48 @@
+name: Harga GAP dan terbit
+
+# 01:39 and 07:39 UTC = 9:39 pagi and 3:39 petang (Malaysia).
+on:
+  schedule:
+    - cron: '39 1,7 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  terbit:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ambil harga GAP
+        if: github.event_name != 'push'
+        run: python3 scripts/harga_gap.py harga.json
+
+      - name: Simpan harga baru ke repo
+        if: github.event_name != 'push'
+        run: |
+          if ! git diff --quiet -- harga.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Harga GAP $(python3 -c 'import json; d=json.load(open("harga.json")); print("RM" + str(d["value"]), d["date"])')" -- harga.json
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4
